@@ -293,6 +293,33 @@ table.ix-matrix {
 }
 .feature-ix > h3 { margin-bottom: 12px; }
 
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+}
+.comp-card {
+  appearance: none; display: block; width: 100%; text-align: left;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px; color: inherit; font: inherit;
+  cursor: pointer; transition: .15s ease;
+}
+.comp-card:hover, .comp-card:focus-visible {
+  border-color: var(--accent); background: #17263f; outline: none;
+}
+.comp-card .k {
+  font-family: var(--mono); font-size: 11px; color: var(--accent);
+  letter-spacing: .04em; margin-bottom: 6px;
+}
+.comp-card strong {
+  display: block; font-family: var(--display); font-size: 15px; margin-bottom: 6px;
+}
+.comp-card p { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.comp-card .open {
+  font-size: 11.5px; font-weight: 600; color: var(--accent);
+}
+
 .progress {
   height: 3px; background: #1a2740; border-radius: 99px; margin-top: 12px; overflow: hidden;
 }
@@ -306,7 +333,7 @@ footer {
 }
 
 @media (max-width: 900px) {
-  .grid, .grid-3, .overview-map, .connections, .stat-row { grid-template-columns: 1fr; }
+  .grid, .grid-3, .overview-map, .connections, .stat-row, .comp-grid { grid-template-columns: 1fr; }
   header { position: static; }
   .stat-row { grid-template-columns: repeat(2, 1fr); }
 }
@@ -333,6 +360,7 @@ footer {
   <nav id="tabs" aria-label="DFD sections">
     <button class="active" data-target="overview" data-i="0">00 · Overview</button>
     <button data-target="users" data-i="1">01 · Users &amp; Teams</button>
+    <button data-target="components">Component</button>
     <button data-target="accounts" data-i="2">02 · Accounts</button>
     <button data-target="individuals" data-i="3">03 · Individuals</button>
     <button data-target="companies" data-i="4">04 · Companies</button>
@@ -440,6 +468,7 @@ footer {
             <li>Client member ↔ at most one Individual (same Account)</li>
             <li>Own / Self scope requires that link; Full access does not</li>
             <li>Each Account gets an Assigned Team</li>
+            <li>Accounts can be created by the <b>client</b>, by <b>Admin</b>, or by any <b>Role</b> we grant Account create</li>
           </ul>
         </div>
       </div>
@@ -489,7 +518,7 @@ footer {
     <div class="feature-ix">
       <h3><span class="num">Interact</span> How Users &amp; Teams talks to other features</h3>
       <ul class="ix-list">
-        <li><span class="to">→ Accounts</span><span class="how">Provides <b>Team ID</b> for Assigned Team. Scope (Own / Self / Full) decides how far a member can see inside the Account.</span></li>
+        <li><span class="to">→ Accounts</span><span class="how">Provides <b>Team ID</b> for Assigned Team. <b>Admin</b> can create an Account; any Role we grant <b>create</b> on Component <b>account</b> can as well. Scope (Own / Self / Full) decides how far a member can see inside it.</span></li>
         <li><span class="to">→ Individuals</span><span class="how">Client members with Own/Self scope must link to one Individual; access is derived from that link. Full-access members need no link.</span></li>
         <li><span class="to">→ Companies</span><span class="how">Authorizes company CRUD and company-link (partner / employee) edits through the same team/scope gate.</span></li>
         <li><span class="to">→ Documents</span><span class="how">Identifies <b>uploaded_by</b> (User ID) and gates who can upload, view, or delete files.</span></li>
@@ -499,12 +528,196 @@ footer {
     <div class="note"><b>Member ↔ Individual:</b> At most one Individual per client member, same Account. Required for Own/Self; optional (unused) for Full access.</div>
   </section>
 
+  <!-- COMPONENT -->
+  <section id="components" class="section">
+    <div class="section-head">
+      <div>
+        <h2>Component</h2>
+        <p class="sub">Permission surface under Roles &amp; Permissions. Every gated feature is a Component. Current catalog: Account, Individual, Company, Documents, Activity Log.</p>
+      </div>
+      <span class="pill">Access catalog</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="num">Fields</span> Component</h3>
+        <div class="field"><span class="name">key</span><span class="type">string · unique</span></div>
+        <div class="field"><span class="name">label</span><span class="type">string</span></div>
+        <div class="field"><span class="name">description</span><span class="type">text</span></div>
+        <div class="field"><span class="name">actions</span><span class="type">view · create · update · archive · delete</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="num">Rule</span> How Roles use Components</h3>
+        <ul>
+          <li>A Role grants <b>actions</b> on one or more Components — not on the whole system at once</li>
+          <li>Users &amp; Teams assign the Role; Component permissions decide what the member can open</li>
+          <li><b>Account create:</b> <b>Admin</b> can add an Account. Any other Role can too if we grant it <b>create</b> on Component <b>account</b></li>
+          <li>A new product feature is a new Component row — the role model stays the same</li>
+        </ul>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3><span class="num">Enum</span> Current components</h3>
+        <div class="tags">
+          <span class="tag role">account</span>
+          <span class="tag role">individual</span>
+          <span class="tag role">company</span>
+          <span class="tag role">documents</span>
+          <span class="tag role">activity_log</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagram" style="margin-top:14px">
+      <p class="diagram-title">Level 1 · Roles → Components</p>
+      <div class="flow">
+        <div class="node actor">
+          <span class="label">Source</span>
+          <strong>Users &amp; Teams</strong>
+          <small>Role assigned to the member</small>
+        </div>
+        <div class="arrow"><span>→</span><em>grants</em></div>
+        <div class="node process">
+          <span class="label">Gate</span>
+          <strong>Permissions</strong>
+          <small>view · create · update · archive · delete</small>
+        </div>
+        <div class="arrow"><span>→</span><em>on</em></div>
+        <div class="node store">
+          <span class="label">Catalog</span>
+          <strong>Component</strong>
+          <small>Account · Individual · Company · Documents · Activity Log</small>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--display);margin:22px 0 8px;font-size:16px;color:#dbe8ff">Features under Roles &amp; Permissions</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px">These are the modules Roles currently gate. Click a card to open that feature’s existing DFD — the feature tabs themselves are unchanged.</p>
+    <div class="comp-grid">
+      <button type="button" class="comp-card" data-jump="accounts">
+        <div class="k">account</div>
+        <strong>Account</strong>
+        <p>Container: status, lead source, assigned team. Created by the client, by Admin, or by any Role granted create.</p>
+        <div class="tags">
+          <span class="tag opt">view</span>
+          <span class="tag opt">create</span>
+          <span class="tag opt">update</span>
+          <span class="tag opt">archive</span>
+        </div>
+        <div class="open" style="margin-top:10px">Open Account DFD →</div>
+      </button>
+      <button type="button" class="comp-card" data-jump="individuals">
+        <div class="k">individual</div>
+        <strong>Individual</strong>
+        <p>Person profile under exactly one Account. Archived, never hard-deleted.</p>
+        <div class="tags">
+          <span class="tag opt">view</span>
+          <span class="tag opt">create</span>
+          <span class="tag opt">update</span>
+          <span class="tag opt">archive</span>
+        </div>
+        <div class="open" style="margin-top:10px">Open Individual DFD →</div>
+      </button>
+      <button type="button" class="comp-card" data-jump="companies">
+        <div class="k">company</div>
+        <strong>Company</strong>
+        <p>Company under exactly one Account, linked to Individuals as partner or employee.</p>
+        <div class="tags">
+          <span class="tag opt">view</span>
+          <span class="tag opt">create</span>
+          <span class="tag opt">update</span>
+          <span class="tag opt">archive</span>
+        </div>
+        <div class="open" style="margin-top:10px">Open Company DFD →</div>
+      </button>
+      <button type="button" class="comp-card" data-jump="documents">
+        <div class="k">documents</div>
+        <strong>Documents</strong>
+        <p>Uploaded files for the Account, an Individual, or a Company — not profile columns.</p>
+        <div class="tags">
+          <span class="tag opt">view</span>
+          <span class="tag opt">upload</span>
+          <span class="tag opt">delete</span>
+        </div>
+        <div class="open" style="margin-top:10px">Open Documents DFD →</div>
+      </button>
+      <button type="button" class="comp-card" data-jump="activity">
+        <div class="k">activity_log</div>
+        <strong>Activity Log</strong>
+        <p>Append-only history of changes inside the Account. Roles typically view, not rewrite.</p>
+        <div class="tags">
+          <span class="tag opt">view</span>
+        </div>
+        <div class="open" style="margin-top:10px">Open Activity Log DFD →</div>
+      </button>
+    </div>
+
+    <h3 style="font-family:var(--display);margin:22px 0 8px;font-size:16px;color:#dbe8ff">Default actions per Component</h3>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:13.5px">What a Role <i>can</i> be granted — not who gets it yet. Profile records archive; Activity Log is write-once by the system.</p>
+    <div class="ix-matrix-wrap">
+      <table class="ix-matrix">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>View</th>
+            <th>Create</th>
+            <th>Update</th>
+            <th>Archive</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account</td>
+            <td class="link">Yes</td>
+            <td class="link">Yes — Admin, or any Role we grant</td>
+            <td class="link">Yes</td>
+            <td class="link">Yes</td>
+            <td class="none">No — archive only</td>
+          </tr>
+          <tr>
+            <td>Individual</td>
+            <td class="link">Yes</td>
+            <td class="link">Yes</td>
+            <td class="link">Yes</td>
+            <td class="link">Yes</td>
+            <td class="none">No — archive only</td>
+          </tr>
+          <tr>
+            <td>Company</td>
+            <td class="link">Yes</td>
+            <td class="link">Yes</td>
+            <td class="link">Yes</td>
+            <td class="link">Yes</td>
+            <td class="none">No — archive only</td>
+          </tr>
+          <tr>
+            <td>Documents</td>
+            <td class="link">Yes</td>
+            <td class="link">Upload</td>
+            <td class="none">—</td>
+            <td class="none">—</td>
+            <td class="link">Yes</td>
+          </tr>
+          <tr>
+            <td>Activity Log</td>
+            <td class="link">Yes</td>
+            <td class="none">System writes</td>
+            <td class="none">No</td>
+            <td class="none">—</td>
+            <td class="none">No — append-only</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Catalog rule:</b> Roles &amp; Permissions attach to this Component list — not to individual screens. Add a row here when a new gated feature ships. <b>Account create</b> is for Admin, and for any Role we choose to grant it.</div>
+  </section>
+
   <!-- 02 ACCOUNTS -->
   <section id="accounts" class="section">
     <div class="section-head">
       <div>
         <h2>02 · Accounts</h2>
-        <p class="sub">The main container the client creates — profiles, files, and activity all hang under it.</p>
+        <p class="sub">The main container. The client can create one; <b>Admin</b> can add one too, or any <b>Role</b> we grant Account create. Profiles, files, and activity hang under it.</p>
       </div>
       <span class="pill">Feature DFD</span>
     </div>
@@ -529,6 +742,7 @@ footer {
       <div class="card" style="grid-column:1/-1">
         <h3><span class="num">Rules</span> Account domain summary</h3>
         <ul>
+          <li><b>Who can create:</b> The client can create their Account. <b>Admin</b> can add an Account. Any other <b>Role</b> can add one if we grant it <b>create</b> on Component <b>account</b>.</li>
           <li><b>Containment:</b> Every Individual and every Company belongs to exactly one Account. They are <b>archived, never deleted</b>.</li>
           <li><b>Company link:</b> Joins one Individual to one Company in the <b>same Account</b>, with role <b>partner</b> or <b>employee</b>. A Company can have many people; an Individual can link to many Companies — one role per link (N:M).</li>
           <li><b>Client member link:</b> A client member links to at most one Individual in the same Account. Members on <b>Own / Self</b> scope must be linked (access is derived from that Individual). Members on <b>Full access</b> need no link.</li>
@@ -539,7 +753,7 @@ footer {
     <div class="feature-ix">
       <h3><span class="num">Interact</span> How Accounts talks to other features</h3>
       <ul class="ix-list">
-        <li><span class="to">← Users &amp; Teams</span><span class="how">Reads <b>Assigned Team</b>. Own/Self members need an Individual link; Full-access members do not.</span></li>
+        <li><span class="to">← Users &amp; Teams</span><span class="how">Reads <b>Assigned Team</b>. <b>Admin</b> (or any Role granted Component <b>account</b> create) can add an Account. Own/Self members need an Individual link; Full-access members do not.</span></li>
         <li><span class="to">→ Individuals</span><span class="how">Owns Individuals via <b>Account ID</b> (exactly one parent). Profiles are archived, never hard-deleted.</span></li>
         <li><span class="to">→ Companies</span><span class="how">Owns Companies via <b>Account ID</b> (exactly one parent). Same archive rule. Hosts company links (partner / employee).</span></li>
         <li><span class="to">→ Documents</span><span class="how">Every document requires an Account parent. Profile files (tax return, P&amp;L, statements) attach here — not as entity columns.</span></li>
@@ -890,7 +1104,7 @@ footer {
           <tr>
             <td>Users &amp; Teams</td>
             <td class="self">—</td>
-            <td class="link">Team ID for Assigned Team · role/permission gate</td>
+            <td class="link">Team ID · Admin or granted Role can create Account · permission gate</td>
             <td class="link">Authorize Individual · Own/Self member link</td>
             <td class="link">Authorize Company CRUD + company links</td>
             <td class="link">uploaded_by User ID · upload/view/delete gate</td>
@@ -949,7 +1163,7 @@ footer {
     <div class="connections">
       <div class="connection">
         <strong>Users &amp; Teams ↔ Accounts</strong>
-        <p>Accounts store Assigned Team (Team ID). Users &amp; Teams authorize who can manage that Account based on membership + role/permissions.</p>
+        <p>Accounts store Assigned Team (Team ID). Admin can create an Account; any Role we grant create on Component account can too. Users &amp; Teams authorize who can manage that Account based on membership + role/permissions.</p>
       </div>
       <div class="connection">
         <strong>Users &amp; Teams → Individuals / Companies / Documents</strong>
@@ -1002,11 +1216,21 @@ function show(i) {
 
 buttons.forEach((btn, i) => btn.addEventListener('click', () => show(i)));
 
+document.querySelectorAll('[data-jump]').forEach((el) => {
+  el.addEventListener('click', () => {
+    const i = buttons.findIndex((b) => b.dataset.target === el.dataset.jump);
+    if (i >= 0) show(i);
+  });
+});
+
 addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea, [contenteditable]')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); show(index + 1); }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(index - 1); }
-  if (e.key >= '0' && e.key <= '7') show(Number(e.key));
+  if (e.key >= '0' && e.key <= '7') {
+    const i = buttons.findIndex((b) => b.dataset.i === e.key);
+    if (i >= 0) show(i);
+  }
 });
 
 show(0);
