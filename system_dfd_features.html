@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account System · DFD Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b1020;
+  --bg-deep: #080c18;
+  --panel: #121a2d;
+  --panel2: #18233b;
+  --ink: #edf2ff;
+  --muted: #9eacc8;
+  --faint: #6f7f9c;
+  --line: #293752;
+  --line-strong: #3a4d6e;
+  --accent: #6ea8fe;
+  --accent-soft: rgba(110,168,254,.14);
+  --actor: #54d6a0;
+  --actor-soft: #142b2a;
+  --actor-line: #458d77;
+  --process: #6ea8fe;
+  --process-soft: #152943;
+  --process-line: #4776b5;
+  --store: #b99aff;
+  --store-soft: #251f39;
+  --store-line: #8168b4;
+  --warn: #ffbd69;
+  --warn-soft: #211f1a;
+  --warn-ink: #f5dfbd;
+  --shadow: 0 18px 40px rgba(0,0,0,.35);
+  --radius: 16px;
+  --display: "Manrope", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 15px/1.55 var(--body);
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(110,168,254,.12), transparent 55%),
+    radial-gradient(700px 360px at -5% 15%, rgba(84,214,160,.07), transparent 50%),
+    linear-gradient(180deg, #0e1628, var(--bg) 35%, var(--bg-deep));
+  min-height: 100vh;
+}
+
+header {
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(14px);
+  background: rgba(14,22,40,.92);
+  border-bottom: 1px solid #26324a;
+  padding: 14px 22px 12px;
+}
+.top-row {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.brand { font-family: var(--display); }
+.brand .kicker {
+  font-size: 11px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 4px;
+}
+.brand h1 {
+  margin: 0; font-size: clamp(20px, 3vw, 28px);
+  letter-spacing: -.03em; line-height: 1.15;
+}
+.brand p { margin: 6px 0 0; color: var(--muted); max-width: 68ch; font-size: 13.5px; }
+.header-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.hint {
+  font-size: 12px; color: var(--muted); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px;
+}
+.hint kbd {
+  font-family: var(--mono); font-size: 11px; background: #1a2740;
+  border: 1px solid #344563; border-radius: 5px; padding: 1px 5px; color: var(--ink);
+}
+
+nav { display: flex; gap: 6px; flex-wrap: wrap; }
+nav button {
+  appearance: none; border: 1px solid #344563; background: #1a2740;
+  color: var(--muted); font: 600 12.5px var(--body); padding: 8px 12px;
+  border-radius: 999px; cursor: pointer; transition: .15s ease;
+}
+nav button:hover { border-color: var(--line-strong); color: var(--ink); }
+nav button.active {
+  background: #25436e; border-color: var(--accent); color: #fff;
+}
+
+main { max-width: 1180px; margin: 0 auto; padding: 22px 18px 72px; }
+.section { display: none; animation: fade .22s ease; }
+.section.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.section-head {
+  display: flex; justify-content: space-between; gap: 14px;
+  align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap;
+}
+.section-head h2 {
+  font-family: var(--display); font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -.03em; margin: 0 0 6px;
+}
+.section-head .sub { margin: 0; color: var(--muted); max-width: 70ch; }
+.pill {
+  font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: #cfe0ff; background: #1a2b47;
+  border: 1px solid #405778; border-radius: 999px; padding: 7px 11px; white-space: nowrap;
+}
+
+.diagram {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px; margin: 0 0 16px;
+  box-shadow: var(--shadow); overflow: auto;
+}
+.diagram-title {
+  font-family: var(--display); font-size: 13px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--faint);
+  margin: 0 0 14px;
+}
+
+.flow {
+  display: flex; align-items: stretch; gap: 10px; min-width: 780px;
+}
+.node {
+  border: 1.5px solid var(--line); background: var(--panel2);
+  border-radius: 14px; padding: 14px; flex: 1; min-width: 160px;
+}
+.node .label {
+  display: inline-block; font-family: var(--mono); font-size: 10px;
+  font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: 8px; padding: 3px 7px; border-radius: 6px;
+}
+.node strong { display: block; font-family: var(--display); font-size: 14px; margin-bottom: 6px; }
+.node small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.node.actor { border-color: var(--actor-line); background: var(--actor-soft); }
+.node.actor .label { background: rgba(84,214,160,.18); color: var(--actor); }
+.node.process { border-color: var(--process-line); background: var(--process-soft); }
+.node.process .label { background: rgba(110,168,254,.18); color: var(--process); }
+.node.store { border-color: var(--store-line); background: var(--store-soft); }
+.node.store .label { background: rgba(185,154,255,.18); color: var(--store); }
+.arrow {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 56px; color: var(--process); font-weight: 700; gap: 4px;
+}
+.arrow span { font-size: 22px; line-height: 1; }
+.arrow em { font-style: normal; font-size: 10px; color: var(--muted); text-align: center; max-width: 72px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px; min-width: 0;
+}
+.card h3 {
+  font-family: var(--display); font-size: 14px; margin: 0 0 10px;
+  display: flex; align-items: center; gap: 8px; color: #dbe8ff;
+}
+.card h3 .num, .feature-ix h3 .num {
+  font-family: var(--mono); font-size: 11px; color: var(--accent);
+  background: var(--accent-soft); border-radius: 6px; padding: 3px 6px;
+}
+.feature-ix h3 {
+  font-family: var(--display); font-size: 14px;
+  display: flex; align-items: center; gap: 8px; color: #dbe8ff;
+}
+ul { margin: 0; padding-left: 18px; color: #d7e0f2; }
+li { margin: 5px 0; }
+.field {
+  display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  padding: 8px 10px; border-radius: 9px; background: rgba(255,255,255,.03);
+  border: 1px solid transparent; margin-bottom: 6px;
+}
+.field:hover { border-color: var(--line); }
+.field .name { font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--ink); }
+.field .type { font-size: 11px; color: var(--faint); font-family: var(--mono); white-space: nowrap; }
+
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  background: #202d46; color: #dce8ff; border: 1px solid #344663;
+  border-radius: 8px; padding: 5px 9px; font-size: 12.5px;
+}
+.tag.role { background: rgba(110,168,254,.14); border-color: rgba(110,168,254,.35); color: #b9d4ff; font-weight: 600; }
+.tag.opt { background: #1a2740; }
+
+.note {
+  border-left: 4px solid var(--warn); padding: 12px 14px;
+  background: var(--warn-soft); color: var(--warn-ink);
+  border-radius: 0 10px 10px 0; margin: 14px 0 0; font-size: 13.5px;
+}
+.note b { color: var(--warn); }
+
+.overview-map {
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px;
+}
+.tree {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+}
+.tree-root {
+  font-family: var(--display); font-weight: 800; font-size: 18px;
+  background: #25436e; color: #fff; border: 1px solid var(--accent);
+  border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+}
+.tree-root small { display: block; font-weight: 500; opacity: .85; font-size: 12px; margin-top: 4px; }
+.branches { display: grid; gap: 10px; }
+.branch {
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  background: linear-gradient(180deg, var(--panel2), #131e33);
+}
+.branch strong { display: block; font-family: var(--display); font-size: 14px; margin-bottom: 4px; }
+.branch p { margin: 0; color: var(--muted); font-size: 13px; }
+.branch .kids { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.stat {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; text-align: center;
+}
+.stat b {
+  display: block; font-family: var(--display); font-size: 26px;
+  letter-spacing: -.03em; color: var(--accent); line-height: 1;
+}
+.stat span { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+.svg-wrap {
+  overflow: auto; background: #0f192c; border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px;
+}
+svg { width: 100%; height: auto; min-width: 760px; }
+.legend {
+  display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted);
+  font-size: 12.5px; margin: 12px 0 0;
+}
+.dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  margin-right: 5px; vertical-align: middle;
+}
+
+.connections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.connection {
+  border: 1px solid #34435f; border-radius: 12px; padding: 14px;
+  background: #131e33;
+}
+.connection strong {
+  display: block; font-family: var(--display); font-size: 13.5px; margin-bottom: 5px; color: #dce8ff;
+}
+.connection p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+.ix-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ix-list li {
+  display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: start;
+  padding: 9px 10px; border-radius: 9px; background: rgba(255,255,255,.03);
+  border: 1px solid transparent;
+}
+.ix-list li:hover { border-color: var(--line); }
+.ix-list .to {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--accent);
+  padding-top: 1px;
+}
+.ix-list .how { font-size: 13px; color: #d7e0f2; line-height: 1.45; }
+.ix-list .how b { color: var(--warn); font-weight: 600; }
+
+.ix-matrix-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; margin: 14px 0; }
+table.ix-matrix {
+  width: 100%; border-collapse: collapse; min-width: 920px; background: var(--panel); font-size: 12.5px;
+}
+.ix-matrix th, .ix-matrix td {
+  border-bottom: 1px solid #2b3852; padding: 10px 9px; text-align: left; vertical-align: top;
+}
+.ix-matrix th {
+  background: #17233a; color: #bcd0f4; font-weight: 600; white-space: nowrap;
+}
+.ix-matrix th:first-child, .ix-matrix td:first-child {
+  position: sticky; left: 0; background: #17233a; z-index: 1; min-width: 130px; color: #dbe8ff;
+}
+.ix-matrix td:first-child { background: #131e33; font-weight: 600; }
+.ix-matrix td { color: var(--muted); }
+.ix-matrix .self { color: var(--faint); font-style: italic; }
+.ix-matrix .link { color: #b9d4ff; }
+.ix-matrix .event { color: var(--warn-ink); }
+.ix-matrix .none { color: #4a5870; }
+
+.feature-ix {
+  margin-top: 14px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px;
+}
+.feature-ix > h3 { margin-bottom: 12px; }
+
+.progress {
+  height: 3px; background: #1a2740; border-radius: 99px; margin-top: 12px; overflow: hidden;
+}
+.progress > i {
+  display: block; height: 100%; width: 0; background: var(--accent);
+  transition: width .25s ease;
+}
+
+footer {
+  color: #8291ad; text-align: center; padding: 8px 16px 28px; font-size: 12.5px;
+}
+
+@media (max-width: 900px) {
+  .grid, .grid-3, .overview-map, .connections, .stat-row { grid-template-columns: 1fr; }
+  header { position: static; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media print {
+  header { position: static; }
+  nav, .hint, .progress { display: none !important; }
+  .section { display: block !important; page-break-after: always; }
+  body { background: #0b1020; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <div class="brand">
+      <p class="kicker">Project blueprint · live walkthrough</p>
+      <h1>Account System · Data Flow Diagrams</h1>
+      <p>Each feature has its own DFD plus fields. Use the tabs or keyboard arrows while presenting.</p>
+    </div>
+    <div class="header-tools">
+      <span class="hint"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>0</kbd>–<kbd>7</kbd> jump</span>
+    </div>
+  </div>
+  <nav id="tabs" aria-label="DFD sections">
+    <button class="active" data-target="overview" data-i="0">00 · Overview</button>
+    <button data-target="users" data-i="1">01 · Users &amp; Teams</button>
+    <button data-target="accounts" data-i="2">02 · Accounts</button>
+    <button data-target="individuals" data-i="3">03 · Individuals</button>
+    <button data-target="companies" data-i="4">04 · Companies</button>
+    <button data-target="documents" data-i="5">05 · Documents</button>
+    <button data-target="activity" data-i="6">06 · Activity Log</button>
+    <button data-target="connections" data-i="7">07 · Connections</button>
+  </nav>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</header>
+
+<main>
+  <!-- 00 OVERVIEW -->
+  <section id="overview" class="section active">
+    <div class="section-head">
+      <div>
+        <h2>Big picture</h2>
+        <p class="sub">Full system context before details: actors, containers, and what lives inside each Account.</p>
+      </div>
+      <span class="pill">Context</span>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><b>7</b><span>Roles</span></div>
+      <div class="stat"><b>6</b><span>Feature blocks</span></div>
+      <div class="stat"><b>1:N</b><span>Individuals / Companies per Account</span></div>
+      <div class="stat"><b>N:M</b><span>Company link · partner / employee</span></div>
+    </div>
+
+    <div class="overview-map">
+      <div class="tree">
+        <div class="tree-root">
+          Account
+          <small>Account name · Status · Lead source · Assigned team</small>
+        </div>
+        <div class="branches">
+          <div class="branch">
+            <strong>Individuals</strong>
+            <p>Person profile under exactly one Account. Archived, never deleted.</p>
+            <div class="kids">
+              <span class="tag">Filing status</span>
+              <span class="tag">Personal situation</span>
+              <span class="tag">Archive only</span>
+            </div>
+          </div>
+          <div class="branch">
+            <strong>Companies</strong>
+            <p>Company under exactly one Account. Linked to Individuals as partner or employee.</p>
+            <div class="kids">
+              <span class="tag">Tax classification</span>
+              <span class="tag">Company link</span>
+              <span class="tag">Business situation</span>
+            </div>
+          </div>
+          <div class="branch">
+            <strong>Documents</strong>
+            <p>Files (tax returns, P&amp;L, statements) live here — not as columns on profiles.</p>
+          </div>
+          <div class="branch">
+            <strong>Activity Log</strong>
+            <p>History of every change that happens inside the Account.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="diagram" style="margin:0 0 14px">
+          <p class="diagram-title">Level 0 · Context DFD</p>
+          <div class="flow" style="min-width:0;flex-direction:column;gap:12px">
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <div class="node actor" style="flex:1;min-width:140px">
+                <span class="label">External</span>
+                <strong>Staff Users</strong>
+                <small>7 teams · CRUD · assign · upload · view</small>
+              </div>
+              <div class="node actor" style="flex:1;min-width:140px">
+                <span class="label">External</span>
+                <strong>Client</strong>
+                <small>Create/update account · upload docs</small>
+              </div>
+            </div>
+            <div class="node process">
+              <span class="label">System</span>
+              <strong>Account System</strong>
+              <small>Access control → Accounts → Profiles → Documents → Activity</small>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <div class="node store" style="flex:1;min-width:140px">
+                <span class="label">Store</span>
+                <strong>Database</strong>
+                <small>Entities + activity events</small>
+              </div>
+              <div class="node store" style="flex:1;min-width:140px">
+                <span class="label">Store</span>
+                <strong>File Storage</strong>
+                <small>Uploaded documents</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><span class="num">Rule</span> Access model</h3>
+          <ul>
+            <li>Users = Members who belong to Teams</li>
+            <li>Every User has: Name · Email · Assigned Team</li>
+            <li>Client member ↔ at most one Individual (same Account)</li>
+            <li>Own / Self scope requires that link; Full access does not</li>
+            <li>Each Account gets an Assigned Team</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 USERS -->
+  <section id="users" class="section">
+    <div class="section-head">
+      <div>
+        <h2>01 · Users &amp; Teams</h2>
+        <p class="sub">Access management: Members, Teams, Roles, and Permissions.</p>
+      </div>
+      <span class="pill">Feature DFD</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="num">Fields</span> User data</h3>
+        <div class="field"><span class="name">name</span><span class="type">string</span></div>
+        <div class="field"><span class="name">email</span><span class="type">string · unique</span></div>
+        <div class="field"><span class="name">assigned_team</span><span class="type">FK → teams</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="num">Types</span> Membership</h3>
+        <ul>
+          <li>Members belong to Teams</li>
+          <li>A team contains multiple members</li>
+          <li>Client member → at most <b>one Individual</b> in the same Account</li>
+          <li><b>Own / Self</b> scope: link required (access derived from that Individual)</li>
+          <li><b>Full access</b> teams: no Individual link needed</li>
+        </ul>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3><span class="num">Enum</span> Team members</h3>
+        <div class="tags">
+          <span class="tag role">Super Admin</span>
+          <span class="tag role">Admin</span>
+          <span class="tag role">Account Manager</span>
+          <span class="tag role">Client Success</span>
+          <span class="tag role">Financial Advisors</span>
+          <span class="tag role">Tax Planner</span>
+          <span class="tag role">Tax Filing</span>
+        </div>
+      </div>
+    </div>
+    <div class="feature-ix">
+      <h3><span class="num">Interact</span> How Users &amp; Teams talks to other features</h3>
+      <ul class="ix-list">
+        <li><span class="to">→ Accounts</span><span class="how">Provides <b>Team ID</b> for Assigned Team. Scope (Own / Self / Full) decides how far a member can see inside the Account.</span></li>
+        <li><span class="to">→ Individuals</span><span class="how">Client members with Own/Self scope must link to one Individual; access is derived from that link. Full-access members need no link.</span></li>
+        <li><span class="to">→ Companies</span><span class="how">Authorizes company CRUD and company-link (partner / employee) edits through the same team/scope gate.</span></li>
+        <li><span class="to">→ Documents</span><span class="how">Identifies <b>uploaded_by</b> (User ID) and gates who can upload, view, or delete files.</span></li>
+        <li><span class="to">→ Activity Log</span><span class="how">Supplies <b>actor_user_id</b> for every logged action. Team/member-link changes that affect an Account also emit log events.</span></li>
+      </ul>
+    </div>
+    <div class="note"><b>Member ↔ Individual:</b> At most one Individual per client member, same Account. Required for Own/Self; optional (unused) for Full access.</div>
+  </section>
+
+  <!-- 02 ACCOUNTS -->
+  <section id="accounts" class="section">
+    <div class="section-head">
+      <div>
+        <h2>02 · Accounts</h2>
+        <p class="sub">The main container the client creates — profiles, files, and activity all hang under it.</p>
+      </div>
+      <span class="pill">Feature DFD</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="num">Fields</span> Account</h3>
+        <div class="field"><span class="name">account_name</span><span class="type">string</span></div>
+        <div class="field"><span class="name">status</span><span class="type">enum (TBD)</span></div>
+        <div class="field"><span class="name">lead_source</span><span class="type">string / enum (TBD)</span></div>
+        <div class="field"><span class="name">assigned_team</span><span class="type">FK → teams</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="num">Owns</span> Children under Account</h3>
+        <ul>
+          <li>Individuals <b>(1:N)</b> — each belongs to exactly one Account</li>
+          <li>Companies <b>(1:N)</b> — each belongs to exactly one Account</li>
+          <li>Documents <b>(1:N)</b> — files live here (P&amp;L, tax returns, …)</li>
+          <li>Activity Log <b>(1:N)</b></li>
+        </ul>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3><span class="num">Rules</span> Account domain summary</h3>
+        <ul>
+          <li><b>Containment:</b> Every Individual and every Company belongs to exactly one Account. They are <b>archived, never deleted</b>.</li>
+          <li><b>Company link:</b> Joins one Individual to one Company in the <b>same Account</b>, with role <b>partner</b> or <b>employee</b>. A Company can have many people; an Individual can link to many Companies — one role per link (N:M).</li>
+          <li><b>Client member link:</b> A client member links to at most one Individual in the same Account. Members on <b>Own / Self</b> scope must be linked (access is derived from that Individual). Members on <b>Full access</b> need no link.</li>
+          <li><b>Documents:</b> Uploads such as P&amp;L are files in Documents — not columns on Account, Individual, or Company.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature-ix">
+      <h3><span class="num">Interact</span> How Accounts talks to other features</h3>
+      <ul class="ix-list">
+        <li><span class="to">← Users &amp; Teams</span><span class="how">Reads <b>Assigned Team</b>. Own/Self members need an Individual link; Full-access members do not.</span></li>
+        <li><span class="to">→ Individuals</span><span class="how">Owns Individuals via <b>Account ID</b> (exactly one parent). Profiles are archived, never hard-deleted.</span></li>
+        <li><span class="to">→ Companies</span><span class="how">Owns Companies via <b>Account ID</b> (exactly one parent). Same archive rule. Hosts company links (partner / employee).</span></li>
+        <li><span class="to">→ Documents</span><span class="how">Every document requires an Account parent. Profile files (tax return, P&amp;L, statements) attach here — not as entity columns.</span></li>
+        <li><span class="to">→ Activity Log</span><span class="how">Account create/update, status change, assigned-team change, archive, and link changes each write an activity event.</span></li>
+      </ul>
+    </div>
+    <div class="note"><b>DFD note:</b> Assigned Team references Users &amp; Teams. Status and Lead Source option lists were not provided, so they are intentionally left TBD.</div>
+  </section>
+
+  <!-- 03 INDIVIDUALS -->
+  <section id="individuals" class="section">
+    <div class="section-head">
+      <div>
+        <h2>03 · Individuals</h2>
+        <p class="sub">Person profile under exactly one Account. Archived, never deleted. Same field shape every time.</p>
+      </div>
+      <span class="pill">Feature DFD</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="num">Fields</span> Individual data</h3>
+        <div class="field"><span class="name">account_id</span><span class="type">FK → accounts · required</span></div>
+        <div class="field"><span class="name">full_legal_name</span><span class="type">string</span></div>
+        <div class="field"><span class="name">filing_status</span><span class="type">dropdown · single</span></div>
+        <div class="field"><span class="name">state_of_residence</span><span class="type">string</span></div>
+        <div class="field"><span class="name">dependents_count</span><span class="type">number</span></div>
+        <div class="field"><span class="name">personal_situation</span><span class="type">multi-select</span></div>
+        <div class="field"><span class="name">archived</span><span class="type">boolean · never hard-delete</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="num">Dropdown</span> Filing status</h3>
+        <div class="tags">
+          <span class="tag opt">Single</span>
+          <span class="tag opt">Married filing jointly</span>
+          <span class="tag opt">Married filing separately</span>
+          <span class="tag opt">Head of household</span>
+          <span class="tag opt">Qualifying surviving spouse</span>
+        </div>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3><span class="num">Multi-select</span> Personal situation — tick all that apply</h3>
+        <div class="tags">
+          <span class="tag opt">Owns a home</span>
+          <span class="tag opt">Owns rental real estate</span>
+          <span class="tag opt">Owns other investment real estate</span>
+          <span class="tag opt">Investments: stocks, crypto, brokerage accounts</span>
+          <span class="tag opt">W-2 job outside their own business</span>
+          <span class="tag opt">Other self-employment or 1099 income</span>
+          <span class="tag opt">Retirement accounts</span>
+          <span class="tag opt">Spouse has income</span>
+          <span class="tag opt">Income or property in another state or country</span>
+        </div>
+      </div>
+    </div>
+    <div class="feature-ix">
+      <h3><span class="num">Interact</span> How Individuals talks to other features</h3>
+      <ul class="ix-list">
+        <li><span class="to">← Accounts</span><span class="how">Belongs to exactly one Account (<b>Account ID</b> required). Archived, never deleted.</span></li>
+        <li><span class="to">← Users &amp; Teams</span><span class="how">Client members with Own/Self scope must link to at most one Individual here; Full access needs no link.</span></li>
+        <li><span class="to">→ Companies</span><span class="how">Company link joins this Individual to Companies in the <b>same Account</b> as <b>partner</b> or <b>employee</b> (N:M, one role per link).</span></li>
+        <li><span class="to">→ Documents</span><span class="how">Tax-return and other files attach via Documents (<b>related_type = individual</b>) — not as columns on this profile.</span></li>
+        <li><span class="to">→ Activity Log</span><span class="how">Add / update / archive Individual emits an activity event on the parent Account.</span></li>
+      </ul>
+    </div>
+    <div class="note"><b>Cardinality:</b> Account → Individuals = <b>1:N</b>. Soft-archive only. Files are Documents, not Individual fields.</div>
+  </section>
+
+  <!-- 04 COMPANIES -->
+  <section id="companies" class="section">
+    <div class="section-head">
+      <div>
+        <h2>04 · Companies</h2>
+        <p class="sub">Company under exactly one Account. Linked to Individuals as partner or employee. Archived, never deleted.</p>
+      </div>
+      <span class="pill">Feature DFD</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="num">Fields</span> Company data</h3>
+        <div class="field"><span class="name">account_id</span><span class="type">FK → accounts · required</span></div>
+        <div class="field"><span class="name">legal_name</span><span class="type">string</span></div>
+        <div class="field"><span class="name">industry</span><span class="type">string</span></div>
+        <div class="field"><span class="name">short_description</span><span class="type">text</span></div>
+        <div class="field"><span class="name">tax_classification</span><span class="type">dropdown</span></div>
+        <div class="field"><span class="name">state</span><span class="type">string</span></div>
+        <div class="field"><span class="name">annual_revenue</span><span class="type">dropdown</span></div>
+        <div class="field"><span class="name">number_of_employees</span><span class="type">number</span></div>
+        <div class="field"><span class="name">business_situation</span><span class="type">multi-select</span></div>
+        <div class="field"><span class="name">archived</span><span class="type">boolean · never hard-delete</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="num">Link</span> Company link</h3>
+        <ul>
+          <li>Joins <b>one Individual</b> to <b>one Company</b> in the same Account</li>
+          <li>Role on the link: <b>partner</b> or <b>employee</b></li>
+          <li>A Company can have many people</li>
+          <li>An Individual can link to many Companies — one role in each</li>
+          <li>Companies ↔ Individuals = <b>N:M</b></li>
+        </ul>
+        <div style="margin-top:14px">
+          <h3 style="margin-bottom:8px"><span class="num">Enum</span> Link role</h3>
+          <div class="tags">
+            <span class="tag role">partner</span>
+            <span class="tag role">employee</span>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <h3 style="margin-bottom:8px"><span class="num">Dropdown</span> Tax classification</h3>
+          <div class="tags">
+            <span class="tag opt">S corporation</span>
+            <span class="tag opt">C corporation</span>
+            <span class="tag opt">Partnership</span>
+            <span class="tag opt">Disregarded entity</span>
+            <span class="tag opt">Schedule C (sole proprietor)</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="num">Dropdown</span> Annual revenue</h3>
+        <div class="tags">
+          <span class="tag opt">Under $100,000</span>
+          <span class="tag opt">$100,000 to $500,000</span>
+          <span class="tag opt">$500,000 to $1M</span>
+          <span class="tag opt">$1M to $3M</span>
+          <span class="tag opt">$3M to $5M</span>
+          <span class="tag opt">$5M to $10M</span>
+          <span class="tag opt">Over $10M</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="num">Multi-select</span> Business situation</h3>
+        <div class="tags">
+          <span class="tag opt">Owns real estate</span>
+          <span class="tag opt">Leases its office or space</span>
+          <span class="tag opt">Owns vehicles or equipment</span>
+          <span class="tag opt">Has payroll</span>
+          <span class="tag opt">Pays contractors (1099s)</span>
+          <span class="tag opt">Has inventory</span>
+          <span class="tag opt">Has loans</span>
+          <span class="tag opt">Operates in more than one state</span>
+          <span class="tag opt">Has a retirement plan</span>
+        </div>
+      </div>
+    </div>
+    <div class="feature-ix">
+      <h3><span class="num">Interact</span> How Companies talks to other features</h3>
+      <ul class="ix-list">
+        <li><span class="to">← Accounts</span><span class="how">Belongs to exactly one Account (<b>Account ID</b> required). Archived, never deleted.</span></li>
+        <li><span class="to">← Users &amp; Teams</span><span class="how">Authorized team members create/edit Companies and company links (partner / employee).</span></li>
+        <li><span class="to">← Individuals</span><span class="how">Company link joins Individuals on the same Account with role <b>partner</b> or <b>employee</b> (N:M).</span></li>
+        <li><span class="to">→ Documents</span><span class="how">Business tax return, P&amp;L, and bank statements attach via Documents (<b>related_type = company</b>) — not as Company columns.</span></li>
+        <li><span class="to">→ Activity Log</span><span class="how">Company create/update/archive and company-link changes emit activity events on the parent Account.</span></li>
+      </ul>
+    </div>
+    <div class="note"><b>Files:</b> P&amp;L and similar uploads are Documents (feature 05), not fields on Company.</div>
+  </section>
+
+  <!-- 05 DOCUMENTS -->
+  <section id="documents" class="section">
+    <div class="section-head">
+      <div>
+        <h2>05 · Documents</h2>
+        <p class="sub">Receives files users upload on the Account — for an Individual, a Company, or the Account itself.</p>
+      </div>
+      <span class="pill">Feature DFD</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3><span class="num">Link</span> Destinations</h3>
+        <ul>
+          <li>Account-level</li>
+          <li>Individual-level</li>
+          <li>Company-level</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">Actions</span> What happens</h3>
+        <ul>
+          <li>Upload</li>
+          <li>Associate with record</li>
+          <li>Store file</li>
+          <li>View / download</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">Meta</span> Suggested fields</h3>
+        <ul>
+          <li>Document ID</li>
+          <li>Account reference</li>
+          <li>Individual / Company ref (optional)</li>
+          <li>File name · type · size</li>
+          <li>Storage path</li>
+          <li>Uploaded by · date</li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature-ix">
+      <h3><span class="num">Interact</span> How Documents talks to other features</h3>
+      <ul class="ix-list">
+        <li><span class="to">← Accounts</span><span class="how">Always scoped to an Account. Account-level uploads use Account ID only.</span></li>
+        <li><span class="to">← Individuals</span><span class="how">Can attach to an Individual (e.g. last year’s individual tax return).</span></li>
+        <li><span class="to">← Companies</span><span class="how">Can attach to a Company (e.g. business tax return, P&amp;L, bank statements).</span></li>
+        <li><span class="to">← Users &amp; Teams</span><span class="how">Records <b>uploaded_by</b> User ID. Permissions decide who may upload, view, or delete.</span></li>
+        <li><span class="to">→ Activity Log</span><span class="how">Upload and delete always write an activity event on the parent Account.</span></li>
+      </ul>
+    </div>
+    <div class="note"><b>Rule:</b> Profile uploads (tax returns, P&amp;L, bank statements) are Documents — not columns on Account, Individual, or Company.</div>
+  </section>
+
+  <!-- 06 ACTIVITY -->
+  <section id="activity" class="section">
+    <div class="section-head">
+      <div>
+        <h2>06 · Activity Log</h2>
+        <p class="sub">Logs anything that happens inside the Account — a clear audit trail for walkthrough and implementation.</p>
+      </div>
+      <span class="pill">Feature DFD</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="num">Events</span> What we track</h3>
+        <ul>
+          <li>Account created / updated</li>
+          <li>Individual added / updated / archived</li>
+          <li>Company created / updated / archived</li>
+          <li>Company link added / role changed (partner · employee)</li>
+          <li>Client member ↔ Individual link changed</li>
+          <li>Document uploaded / deleted</li>
+          <li>Assigned Team changed</li>
+          <li>Account status changed</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">Fields</span> Suggested log row</h3>
+        <ul>
+          <li>Activity ID</li>
+          <li>Account reference</li>
+          <li>Actor (user)</li>
+          <li>Action type</li>
+          <li>Entity type + entity ID</li>
+          <li>Description</li>
+          <li>Timestamp</li>
+          <li>Previous / new value (optional)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature-ix">
+      <h3><span class="num">Interact</span> How Activity Log talks to other features</h3>
+      <ul class="ix-list">
+        <li><span class="to">← Accounts</span><span class="how">Every log row belongs to an Account. Account create/update/status/team changes feed events here.</span></li>
+        <li><span class="to">← Individuals</span><span class="how">Receives add/update/archive events for Individual profiles.</span></li>
+        <li><span class="to">← Companies</span><span class="how">Receives company and company-link (partner / employee) events.</span></li>
+        <li><span class="to">← Documents</span><span class="how">Receives upload/delete events with document reference.</span></li>
+        <li><span class="to">← Users &amp; Teams</span><span class="how">Stores <b>actor_user_id</b>. Does not gate other features — it only records what they did.</span></li>
+      </ul>
+    </div>
+    <div class="note"><b>Design preference:</b> Append-only — no normal edit/delete on log rows so the audit trail stays intact.</div>
+  </section>
+
+  <!-- 07 CONNECTIONS -->
+  <section id="connections" class="section">
+    <div class="section-head">
+      <div>
+        <h2>07 · System Connections</h2>
+        <p class="sub">How every feature interacts with every other feature — map, matrix, and exchange rules.</p>
+      </div>
+      <span class="pill">Integration</span>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1000 610" role="img" aria-label="System feature connection diagram">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#8eacd8" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <rect x="355" y="24" width="290" height="68" rx="13" fill="#142b2a" stroke="#458d77"/>
+        <text x="500" y="52" fill="#edf2ff" text-anchor="middle" font-size="17" font-weight="700" font-family="Manrope,sans-serif">Users / Staff</text>
+        <text x="500" y="73" fill="#9eacc8" text-anchor="middle" font-size="12" font-family="IBM Plex Sans,sans-serif">Authorized actions</text>
+
+        <rect x="35" y="24" width="220" height="68" rx="13" fill="#142b2a" stroke="#458d77"/>
+        <text x="145" y="52" fill="#edf2ff" text-anchor="middle" font-size="17" font-weight="700" font-family="Manrope,sans-serif">Clients</text>
+        <text x="145" y="73" fill="#9eacc8" text-anchor="middle" font-size="12" font-family="IBM Plex Sans,sans-serif">Account &amp; file actions</text>
+
+        <rect x="355" y="155" width="290" height="76" rx="13" fill="#152943" stroke="#4776b5"/>
+        <text x="500" y="184" fill="#edf2ff" text-anchor="middle" font-size="16" font-weight="700" font-family="Manrope,sans-serif">01 · Users &amp; Teams</text>
+        <text x="500" y="206" fill="#9eacc8" text-anchor="middle" font-size="12" font-family="IBM Plex Sans,sans-serif">Identity · teams · access</text>
+
+        <rect x="35" y="310" width="270" height="80" rx="13" fill="#152943" stroke="#4776b5"/>
+        <text x="170" y="341" fill="#edf2ff" text-anchor="middle" font-size="16" font-weight="700" font-family="Manrope,sans-serif">02 · Accounts</text>
+        <text x="170" y="364" fill="#9eacc8" text-anchor="middle" font-size="12" font-family="IBM Plex Sans,sans-serif">Profile · assigned team</text>
+
+        <rect x="365" y="310" width="270" height="80" rx="13" fill="#152943" stroke="#4776b5"/>
+        <text x="500" y="341" fill="#edf2ff" text-anchor="middle" font-size="16" font-weight="700" font-family="Manrope,sans-serif">03–04 · Profiles</text>
+        <text x="500" y="364" fill="#9eacc8" text-anchor="middle" font-size="12" font-family="IBM Plex Sans,sans-serif">Individuals · Companies · links</text>
+
+        <rect x="695" y="310" width="270" height="80" rx="13" fill="#152943" stroke="#4776b5"/>
+        <text x="830" y="341" fill="#edf2ff" text-anchor="middle" font-size="16" font-weight="700" font-family="Manrope,sans-serif">05 · Documents</text>
+        <text x="830" y="364" fill="#9eacc8" text-anchor="middle" font-size="12" font-family="IBM Plex Sans,sans-serif">Files linked to account/profile</text>
+
+        <rect x="355" y="495" width="290" height="76" rx="13" fill="#302719" stroke="#b88745"/>
+        <text x="500" y="524" fill="#edf2ff" text-anchor="middle" font-size="16" font-weight="700" font-family="Manrope,sans-serif">06 · Activity Log</text>
+        <text x="500" y="547" fill="#c8b18d" text-anchor="middle" font-size="12" font-family="IBM Plex Sans,sans-serif">Receives events from all features</text>
+
+        <path d="M500 92 L500 155" stroke="#8eacd8" stroke-width="2" marker-end="url(#arr)" fill="none"/>
+        <path d="M145 92 L145 260 L170 260 L170 310" stroke="#8eacd8" stroke-width="2" marker-end="url(#arr)" fill="none"/>
+        <path d="M420 92 L420 125 L270 125 L270 280 L170 280 L170 310" stroke="#8eacd8" stroke-width="1.6" marker-end="url(#arr)" fill="none"/>
+        <path d="M500 231 L500 270 L170 270 L170 310" stroke="#8eacd8" stroke-width="1.6" marker-end="url(#arr)" fill="none"/>
+        <path d="M305 350 L365 350" stroke="#8eacd8" stroke-width="2" marker-end="url(#arr)" fill="none"/>
+        <path d="M635 350 L695 350" stroke="#8eacd8" stroke-width="2" marker-end="url(#arr)" fill="none"/>
+        <path d="M170 390 L170 455 L420 455 L420 495" stroke="#d6a45d" stroke-width="1.8" marker-end="url(#arr)" fill="none"/>
+        <path d="M500 390 L500 495" stroke="#d6a45d" stroke-width="1.8" marker-end="url(#arr)" fill="none"/>
+        <path d="M830 390 L830 455 L580 455 L580 495" stroke="#d6a45d" stroke-width="1.8" marker-end="url(#arr)" fill="none"/>
+        <path d="M645 193 L760 193 L760 270 L830 270 L830 310" stroke="#8eacd8" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arr)" fill="none"/>
+
+        <text x="260" y="250" fill="#9eacc8" font-size="11" font-family="IBM Plex Sans,sans-serif">Assigned team</text>
+        <text x="325" y="337" fill="#9eacc8" font-size="11" font-family="IBM Plex Sans,sans-serif">Account ID</text>
+        <text x="650" y="337" fill="#9eacc8" font-size="11" font-family="IBM Plex Sans,sans-serif">Profile IDs</text>
+        <text x="660" y="447" fill="#c8b18d" font-size="11" font-family="IBM Plex Sans,sans-serif">Activity events</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#458d77"></i>External actors</span>
+      <span><i class="dot" style="background:#4776b5"></i>Features</span>
+      <span><i class="dot" style="background:#b88745"></i>Activity tracking</span>
+    </div>
+
+    <h3 style="font-family:var(--display);margin:22px 0 8px;font-size:16px;color:#dbe8ff">Interaction matrix</h3>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:13.5px">Rows = source feature. Columns = target feature. What the source sends / needs from the target.</p>
+    <div class="ix-matrix-wrap">
+      <table class="ix-matrix">
+        <thead>
+          <tr>
+            <th>From \ To</th>
+            <th>Users &amp; Teams</th>
+            <th>Accounts</th>
+            <th>Individuals</th>
+            <th>Companies</th>
+            <th>Documents</th>
+            <th>Activity Log</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Users &amp; Teams</td>
+            <td class="self">—</td>
+            <td class="link">Team ID for Assigned Team · role/permission gate</td>
+            <td class="link">Authorize Individual · Own/Self member link</td>
+            <td class="link">Authorize Company CRUD + company links</td>
+            <td class="link">uploaded_by User ID · upload/view/delete gate</td>
+            <td class="event">actor_user_id · team/member-link events</td>
+          </tr>
+          <tr>
+            <td>Accounts</td>
+            <td class="link">Reads Assigned Team · Own/Self vs Full scope</td>
+            <td class="self">—</td>
+            <td class="link">Owns via Account ID (1:N) · archive only</td>
+            <td class="link">Owns via Account ID (1:N) · archive only</td>
+            <td class="link">Parent of every document</td>
+            <td class="event">create / update / status / team-change events</td>
+          </tr>
+          <tr>
+            <td>Individuals</td>
+            <td class="link">Optional client-member link (Own/Self required)</td>
+            <td class="link">Exactly one parent Account ID</td>
+            <td class="self">—</td>
+            <td class="link">Company link · partner / employee (N:M)</td>
+            <td class="link">Can receive linked files</td>
+            <td class="event">add / update / archive events</td>
+          </tr>
+          <tr>
+            <td>Companies</td>
+            <td class="link">Edited by authorized team members</td>
+            <td class="link">Exactly one parent Account ID</td>
+            <td class="link">Company link · partner / employee (N:M)</td>
+            <td class="self">—</td>
+            <td class="link">Can receive linked files (P&amp;L, …)</td>
+            <td class="event">CRUD + company-link events</td>
+          </tr>
+          <tr>
+            <td>Documents</td>
+            <td class="link">Stores uploaded_by · checked by permissions</td>
+            <td class="link">Always linked to Account</td>
+            <td class="link">Optional Individual link</td>
+            <td class="link">Optional Company link</td>
+            <td class="self">—</td>
+            <td class="event">upload / delete events</td>
+          </tr>
+          <tr>
+            <td>Activity Log</td>
+            <td class="link">Reads actor user for display</td>
+            <td class="link">Scoped per Account</td>
+            <td class="none">Consumes events only</td>
+            <td class="none">Consumes events only</td>
+            <td class="none">Consumes events only</td>
+            <td class="self">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:var(--display);margin:22px 0 12px;font-size:16px;color:#dbe8ff">Exchange rules (pair by pair)</h3>
+    <div class="connections">
+      <div class="connection">
+        <strong>Users &amp; Teams ↔ Accounts</strong>
+        <p>Accounts store Assigned Team (Team ID). Users &amp; Teams authorize who can manage that Account based on membership + role/permissions.</p>
+      </div>
+      <div class="connection">
+        <strong>Users &amp; Teams → Individuals / Companies / Documents</strong>
+        <p>Authorized team members act on children. Own/Self client members must link to one Individual; Full access needs no link. Documents store uploaded_by User ID.</p>
+      </div>
+      <div class="connection">
+        <strong>Accounts → Individuals</strong>
+        <p>Exactly one Account parent. Multiple Individuals allowed. Profiles are archived, never hard-deleted.</p>
+      </div>
+      <div class="connection">
+        <strong>Accounts → Companies</strong>
+        <p>Exactly one Account parent. Multiple Companies allowed. Same archive-only rule.</p>
+      </div>
+      <div class="connection">
+        <strong>Individuals ↔ Companies</strong>
+        <p>Company link joins one Individual to one Company in the same Account with role partner or employee (N:M; one role per link).</p>
+      </div>
+      <div class="connection">
+        <strong>Accounts / Individuals / Companies → Documents</strong>
+        <p>Every file has an Account parent. Optionally points at an Individual or Company. P&amp;L and tax returns are Documents — not profile columns.</p>
+      </div>
+      <div class="connection">
+        <strong>All features → Activity Log</strong>
+        <p>Accounts, Individuals, Companies, Documents, and team-assignment changes emit append-only events keyed by Account ID + actor User ID.</p>
+      </div>
+      <div class="connection">
+        <strong>Activity Log → others</strong>
+        <p>Read-only consumer. It does not create Individuals, Companies, or Documents — it only records and displays history.</p>
+      </div>
+    </div>
+    <div class="note"><b>Connection rule:</b> Data references (IDs) flow between features; authorization always flows from Users &amp; Teams; history always flows into Activity Log. Field lists stay in each feature tab.</div>
+  </section>
+</main>
+
+<footer>Account System DFD · presentation ready · ← → to move between sections</footer>
+
+<script>
+const buttons = [...document.querySelectorAll('#tabs button')];
+const sections = [...document.querySelectorAll('.section')];
+const bar = document.getElementById('progressBar');
+let index = 0;
+
+function show(i) {
+  index = Math.max(0, Math.min(buttons.length - 1, i));
+  buttons.forEach((b, n) => b.classList.toggle('active', n === index));
+  sections.forEach((s) => s.classList.toggle('active', s.id === buttons[index].dataset.target));
+  bar.style.width = ((index + 1) / buttons.length * 100) + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+buttons.forEach((btn, i) => btn.addEventListener('click', () => show(i)));
+
+addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, [contenteditable]')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); show(index + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(index - 1); }
+  if (e.key >= '0' && e.key <= '7') show(Number(e.key));
+});
+
+show(0);
+</script>
+</body>
+</html>
