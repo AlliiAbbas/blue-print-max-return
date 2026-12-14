@@ -1,0 +1,2236 @@
+{
+  "About": [
+    [
+      "Example client: the Carter household",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Fictional. Every name, number and address is invented. SSNs, EINs and account numbers are masked.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "The story",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Sam Carter, 47, owns 60% of Carter Design Studio, an S corp with 12 staff in New York, Florida and California. His partner Daniel Kim bought 10% from him in 2024.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Sam and his wife Maya own Carter Holdings, a partnership that holds an Orlando rental duplex and 30% of a restaurant, Bayview Bistro, with special allocations.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Maya runs Maya Carter Consulting from home, sells prints online, and works part time at Carter Design. She is a beneficiary of her mother's family trust.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "They moved from New York to Miami in February 2026, sold their Brooklyn condo and bought a home. They also own an Asheville vacation home they rent part of the year, a Lisbon apartment, a Portugal bank account and land in Vermont.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Dependents: Leo (6), with a nanny; Ava (20), Sam's daughter from his first marriage, in college; and Rosa (75), Maya's mother, who lives with them.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "They run a private foundation, hold crypto, and have an open IRS CP2000 and a New York notice.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "What the example found in the model",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "1. Trust beneficiary: Maya's link to the family trust has no role in the model (only partner or employee).",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "2. Directors and trustees: Sam and Maya run the foundation; the model has no director role.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "3. People who are not clients: Daniel (co-owner) and Carlos (trustee) need a record, but should be marked as not clients.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "4. Part-year residency: one State of residence field cannot show New York until February and Florida after.",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "5. Name mismatch: Maya's Social Security record still shows her maiden name. The model already handles this.",
+      "",
+      "",
+      "",
+      ""
+    ]
+  ],
+  "Situation": [
+    [
+      "Household",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Question",
+      "Answer",
+      "Details",
+      "",
+      ""
+    ],
+    [
+      "Married, separated or divorced?",
+      "Yes",
+      "Married to Maya since 2019. Sam divorced Jennifer in 2018.",
+      "",
+      ""
+    ],
+    [
+      "Children or other dependents?",
+      "Yes",
+      "Leo (6), Ava (20, in college), Rosa (75, Maya's mother)",
+      "",
+      ""
+    ],
+    [
+      "A nanny or other household employee?",
+      "Yes",
+      "Nanny for Leo, about $38,000 a year",
+      "",
+      ""
+    ],
+    [
+      "Moved to another state in the last year?",
+      "Yes",
+      "New York to Florida, February 2026",
+      "",
+      ""
+    ],
+    [
+      "Own your home?",
+      "Yes",
+      "Miami, bought March 2026",
+      "",
+      ""
+    ],
+    [
+      "Sold a home or property in the last 3 years?",
+      "Yes",
+      "Brooklyn condo, sold February 2026",
+      "",
+      ""
+    ],
+    [
+      "Own rental property, a vacation home or land?",
+      "Yes",
+      "Orlando duplex (through Carter Holdings), Asheville vacation home rented part of the year, Lisbon apartment, Vermont land",
+      "",
+      ""
+    ],
+    [
+      "Own or work in a business?",
+      "Yes",
+      "Carter Design Studio, Carter Holdings, Maya Carter Consulting; also the Carter Family Foundation",
+      "",
+      ""
+    ],
+    [
+      "Receive K-1s from partnerships, S corps, trusts or estates?",
+      "Yes",
+      "From Carter Design and Carter Holdings. Carter Holdings gets one from Bayview Bistro. Maya gets one from the Alvarez Family Trust.",
+      "",
+      ""
+    ],
+    [
+      "Freelance or gig work, or sell through payment apps?",
+      "Yes",
+      "Maya sells prints online (1099-K)",
+      "",
+      ""
+    ],
+    [
+      "Brokerage or investment accounts?",
+      "Yes",
+      "Joint brokerage account",
+      "",
+      ""
+    ],
+    [
+      "Crypto or other digital assets?",
+      "Yes",
+      "Sam: exchange account and hardware wallet",
+      "",
+      ""
+    ],
+    [
+      "Retirement accounts?",
+      "Yes",
+      "Sam: 401(k) and rollover IRA. Maya: SEP IRA and Roth IRA.",
+      "",
+      ""
+    ],
+    [
+      "Receive Social Security or a pension?",
+      "Yes",
+      "Rosa receives Social Security",
+      "",
+      ""
+    ],
+    [
+      "An HSA or FSA?",
+      "Yes",
+      "Family HSA through Carter Design's health plan",
+      "",
+      ""
+    ],
+    [
+      "Marketplace health insurance?",
+      "No",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Paying tuition or student loans?",
+      "Yes",
+      "Ava's tuition; Maya's student loans",
+      "",
+      ""
+    ],
+    [
+      "Bank accounts or assets outside the US?",
+      "Yes",
+      "Sam: bank account and apartment in Portugal",
+      "",
+      ""
+    ],
+    [
+      "Income earned abroad, or living outside the US?",
+      "Yes",
+      "Rent from the Lisbon apartment",
+      "",
+      ""
+    ],
+    [
+      "Charitable giving beyond small cash gifts?",
+      "Yes",
+      "Gave appreciated stock to the family foundation",
+      "",
+      ""
+    ],
+    [
+      "A trust, or a beneficiary of one?",
+      "Yes",
+      "Maya is a beneficiary of the Alvarez Family Trust",
+      "",
+      ""
+    ],
+    [
+      "Open IRS or state letters, back taxes or a payment plan?",
+      "Yes",
+      "IRS CP2000 for 2024 (unreported 1099-K); New York notice on the 2024 return",
+      "",
+      ""
+    ],
+    [
+      "Big changes expected this year?",
+      "Yes",
+      "Plan to sell 20% of Carter Design in 2027; may buy a second rental",
+      "",
+      ""
+    ],
+    [
+      "Each company",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Question",
+      "Carter Design Studio",
+      "Carter Holdings",
+      "Maya Carter Consulting",
+      "Carter Family Foundation"
+    ],
+    [
+      "Employees?",
+      "Yes: 12, in NY, FL and CA",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Pays contractors?",
+      "Yes: 8 freelancers",
+      "Yes: property manager, repairs",
+      "Yes: a virtual assistant",
+      "No"
+    ],
+    [
+      "Sells in more than one state, or collects sales tax?",
+      "Yes: NY, FL and CA",
+      "Yes: property in NC",
+      "Yes: collects FL sales tax on prints",
+      "No"
+    ],
+    [
+      "Owns vehicles, equipment or real estate?",
+      "Yes: SUV, computers",
+      "Yes: Orlando duplex",
+      "No",
+      "No"
+    ],
+    [
+      "Holds inventory?",
+      "No",
+      "No",
+      "Yes: small print stock",
+      "No"
+    ],
+    [
+      "Business loans or lines of credit?",
+      "Yes: line of credit",
+      "Yes: duplex mortgage",
+      "No",
+      "No"
+    ],
+    [
+      "Pays owners' health insurance?",
+      "Yes: Sam's family plan",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "A retirement plan?",
+      "Yes: 401(k)",
+      "No",
+      "Yes: SEP IRA",
+      "No"
+    ],
+    [
+      "Partners or other owners outside the household?",
+      "Yes: Daniel Kim, 40%; not a client of the firm",
+      "No: only Sam and Maya",
+      "No",
+      "No: no owners (nonprofit)"
+    ],
+    [
+      "Ownership changed in the last 3 years?",
+      "Yes: Daniel from 30% to 40% in 2024",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Foreign owners, customers, accounts or operations?",
+      "Yes: a UK client paying in pounds",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "A pass-through entity tax election?",
+      "Yes: New York, 2025",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Research and development work?",
+      "Yes: building an in-house design tool",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Run from home (sole props)?",
+      "No",
+      "No",
+      "Yes: 180 sq ft office",
+      "No"
+    ]
+  ],
+  "Companies": [
+    [
+      "Field",
+      "Carter Design Studio LLC",
+      "Carter Holdings LLC",
+      "Maya Carter Consulting LLC",
+      "Bayview Bistro LLC",
+      "Rosa Alvarez Family Trust",
+      "Carter Family Foundation Inc."
+    ],
+    [
+      "Role in the account",
+      "Client company",
+      "Client company",
+      "Client company",
+      "Not a client: Carter Holdings owns 30%",
+      "Not a client: Maya is a beneficiary",
+      "Client nonprofit"
+    ],
+    [
+      "Legal name",
+      "Carter Design Studio LLC",
+      "Carter Holdings LLC",
+      "Maya Carter Consulting LLC",
+      "Bayview Bistro LLC",
+      "Rosa Alvarez Family Trust",
+      "Carter Family Foundation Inc."
+    ],
+    [
+      "DBA (trade name)",
+      "Carter Studio",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "EIN",
+      "••-•••4410",
+      "••-•••8823",
+      "••-•••1905",
+      "••-•••6631",
+      "••-•••3378",
+      "••-•••9054"
+    ],
+    [
+      "Entity type",
+      "Multi-member LLC",
+      "Multi-member LLC",
+      "Single-member LLC",
+      "Multi-member LLC",
+      "Trust",
+      "Nonprofit"
+    ],
+    [
+      "Tax classification",
+      "S corporation (1120-S)",
+      "Partnership (1065)",
+      "Disregarded (Schedule C)",
+      "Partnership (1065)",
+      "Trust or estate (1041)",
+      "Tax-exempt (990)"
+    ],
+    [
+      "S election effective date",
+      "2021-01-01",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Date of formation",
+      "2015-03-02",
+      "2018-11-20",
+      "2022-07-11",
+      "2017-04-03",
+      "",
+      "2023-12-01"
+    ],
+    [
+      "State of formation",
+      "New York",
+      "Florida",
+      "Florida",
+      "Florida",
+      "Florida",
+      "Florida"
+    ],
+    [
+      "States registered to do business",
+      "New York, Florida, California",
+      "Florida, North Carolina",
+      "Florida",
+      "Florida",
+      "",
+      "Florida"
+    ],
+    [
+      "State entity ID",
+      "NY 4721193 (fictional)",
+      "FL L18000271134 (fictional)",
+      "FL L22000310557 (fictional)",
+      "FL L17000082291 (fictional)",
+      "",
+      "FL N23000014420 (fictional)"
+    ],
+    [
+      "Annual report due date",
+      "NY biennial, Mar 2027; FL May 1, 2027; CA Mar 2027",
+      "FL May 1, 2027; NC Apr 15, 2027",
+      "FL May 1, 2027",
+      "FL May 1, 2027",
+      "",
+      "FL May 1, 2027"
+    ],
+    [
+      "Business description",
+      "Brand and product design studio",
+      "Holds the family's rental duplex and the Bayview Bistro stake",
+      "Marketing consulting and online print sales",
+      "Waterfront restaurant; the Carters are passive investors",
+      "Holds Rosa's savings for the family",
+      "Private foundation funding design education"
+    ],
+    [
+      "Industry code (NAICS)",
+      "541430",
+      "531110",
+      "541613",
+      "722511",
+      "",
+      ""
+    ],
+    [
+      "Accounting method",
+      "Accrual",
+      "Cash",
+      "Cash",
+      "Accrual",
+      "Cash",
+      "Cash"
+    ],
+    [
+      "Fiscal year end",
+      "Dec 31",
+      "Dec 31",
+      "Dec 31",
+      "Dec 31",
+      "Dec 31",
+      "Jun 30"
+    ],
+    [
+      "Business address",
+      "500 Brickell Ave, Suite 1200, Miami, FL 33131",
+      "1200 Bayshore Dr, Miami, FL 33131",
+      "1200 Bayshore Dr, Miami, FL 33131",
+      "2 Harbor Way, Miami Beach, FL 33139",
+      "",
+      "1200 Bayshore Dr, Miami, FL 33131"
+    ],
+    [
+      "Mailing address",
+      "",
+      "PO Box 1180, Miami, FL 33101",
+      "",
+      "",
+      "410 Coral Way, Coral Gables, FL 33134",
+      ""
+    ],
+    [
+      "Phone and website",
+      "(305) 555-0190, carterstudio.example",
+      "",
+      "mayacarter.example",
+      "bayviewbistro.example",
+      "",
+      "carterfoundation.example"
+    ],
+    [
+      "Has employees",
+      "Yes (12)",
+      "No",
+      "No",
+      "Yes (40)",
+      "No",
+      "No"
+    ],
+    [
+      "Payroll provider",
+      "Online payroll service",
+      "",
+      "",
+      "The restaurant's own payroll",
+      "",
+      ""
+    ],
+    [
+      "Bookkeeping software",
+      "Cloud accounting software",
+      "Spreadsheet",
+      "Cloud accounting software",
+      "Run by the restaurant",
+      "Trustee's accountant",
+      "Cloud accounting software"
+    ],
+    [
+      "Bookkeeper",
+      "Outside bookkeeper, part time",
+      "Maya",
+      "Maya",
+      "Restaurant's controller",
+      "Trustee",
+      "Outside bookkeeper"
+    ],
+    [
+      "State tax account numbers",
+      "NY withholding and unemployment; FL reemployment tax; CA withholding (masked)",
+      "",
+      "FL sales tax (masked)",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Parent company",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Responsible party",
+      "Sam",
+      "Sam",
+      "Maya",
+      "Outside managing partner",
+      "Carlos Alvarez",
+      "Sam"
+    ],
+    [
+      "501(c) type",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "501(c)(3) private foundation"
+    ],
+    [
+      "Exemption date",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "2024-03-15"
+    ],
+    [
+      "Form 990 type",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "990-PF"
+    ],
+    [
+      "Trust type",
+      "",
+      "",
+      "",
+      "",
+      "Complex",
+      ""
+    ],
+    [
+      "Date created or date of death",
+      "",
+      "",
+      "",
+      "",
+      "2020-10-15",
+      ""
+    ],
+    [
+      "Fiduciary",
+      "",
+      "",
+      "",
+      "",
+      "Carlos Alvarez",
+      ""
+    ]
+  ],
+  "Account": [
+    [
+      "Account",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Field",
+      "Value",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Account name",
+      "Carter household",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Status",
+      "Onboarding",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Client since",
+      "2026-12-01",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Previous system numbers",
+      "None (new client)",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Partner in charge",
+      "J. Rivera (fictional partner)",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Tax preparer",
+      "L. Chen (fictional preparer)",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Firm bookkeeper",
+      "None: Carter Design uses an outside bookkeeper",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Primary contact",
+      "Sam",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Billing contact",
+      "Maya",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Communication preference",
+      "Text",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Document delivery method",
+      "Portal",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Invoice delivery method",
+      "Email",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Payment terms",
+      "Due on receipt",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Billing notes",
+      "Carter Design billed separately from the household; the foundation billed once a year",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Tags",
+      "Multi-entity, Foreign assets, Open IRS notice",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Internal notes",
+      "Planning a sale of 20% of Carter Design in 2027",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Authorizations",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Form",
+      "For",
+      "Signed date",
+      "Years covered",
+      "Status"
+    ],
+    [
+      "8821.0",
+      "Sam",
+      "",
+      "2023 to 2026",
+      "Sent for signature"
+    ],
+    [
+      "8821.0",
+      "Maya",
+      "",
+      "2023 to 2026",
+      "Sent for signature"
+    ],
+    [
+      "8821.0",
+      "Carter Design Studio LLC",
+      "",
+      "2023 to 2026",
+      "Sent for signature"
+    ],
+    [
+      "8821.0",
+      "Carter Holdings LLC",
+      "",
+      "2023 to 2026",
+      "Sent for signature"
+    ],
+    [
+      "8821.0",
+      "Maya Carter Consulting LLC",
+      "",
+      "2023 to 2026",
+      "Sent for signature"
+    ]
+  ],
+  "People": [
+    [
+      "Field",
+      "Sam",
+      "Maya",
+      "Leo",
+      "Ava",
+      "Rosa",
+      "Daniel Kim",
+      "Carlos Alvarez"
+    ],
+    [
+      "Role in the account",
+      "Primary client",
+      "Spouse",
+      "Dependent",
+      "Dependent",
+      "Dependent",
+      "Not a client: co-owner of Carter Design",
+      "Not a client: trustee of the family trust"
+    ],
+    [
+      "First name",
+      "Samuel",
+      "Maya",
+      "Leo",
+      "Ava",
+      "Rosa",
+      "Daniel",
+      "Carlos"
+    ],
+    [
+      "Middle name",
+      "James",
+      "Elena",
+      "Thomas",
+      "Grace",
+      "Maria",
+      "",
+      ""
+    ],
+    [
+      "Last name",
+      "Carter",
+      "Carter",
+      "Carter",
+      "Carter",
+      "Alvarez",
+      "Kim",
+      "Alvarez"
+    ],
+    [
+      "Suffix",
+      "Jr.",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Preferred name",
+      "Sam",
+      "Maya",
+      "Leo",
+      "Ava",
+      "Rosa",
+      "Dan",
+      "Carlos"
+    ],
+    [
+      "Date of birth",
+      "1979-04-12",
+      "1982-09-30",
+      "2020-06-05",
+      "2006-01-18",
+      "1951-11-02",
+      "1984-02-14",
+      "1976-07-21"
+    ],
+    [
+      "SSN or ITIN",
+      "•••-••-4821",
+      "•••-••-7730",
+      "•••-••-1196",
+      "•••-••-5543",
+      "•••-••-0388",
+      "•••-••-6612",
+      "•••-••-2257"
+    ],
+    [
+      "SSN last 4",
+      "4821",
+      "7730",
+      "1196",
+      "5543",
+      "0388",
+      "6612",
+      "2257"
+    ],
+    [
+      "Citizenship or residency",
+      "US citizen",
+      "US citizen",
+      "US citizen",
+      "US citizen",
+      "Resident alien",
+      "US citizen",
+      "US citizen"
+    ],
+    [
+      "Occupation",
+      "Designer and business owner",
+      "Marketing consultant",
+      "",
+      "Student",
+      "Retired",
+      "Designer",
+      "Attorney"
+    ],
+    [
+      "Date of death",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Email",
+      "sam@example.com",
+      "maya@example.com",
+      "",
+      "ava@example.com",
+      "rosa@example.com",
+      "dan@example.com",
+      "carlos@example.com"
+    ],
+    [
+      "Mobile phone",
+      "(305) 555-0142",
+      "(305) 555-0187",
+      "",
+      "(828) 555-0133",
+      "(305) 555-0164",
+      "(718) 555-0121",
+      "(305) 555-0119"
+    ],
+    [
+      "Preferred contact method",
+      "Text",
+      "Email",
+      "",
+      "Email",
+      "Phone",
+      "Email",
+      "Email"
+    ],
+    [
+      "Mailing address",
+      "1200 Bayshore Dr, Miami, FL 33131",
+      "1200 Bayshore Dr, Miami, FL 33131",
+      "1200 Bayshore Dr, Miami, FL 33131",
+      "1200 Bayshore Dr, Miami, FL 33131",
+      "1200 Bayshore Dr, Miami, FL 33131",
+      "88 Atlantic Ave, Brooklyn, NY 11201",
+      "410 Coral Way, Coral Gables, FL 33134"
+    ],
+    [
+      "State of residence",
+      "Florida (New York until Feb 2026)",
+      "Florida (New York until Feb 2026)",
+      "Florida (New York until Feb 2026)",
+      "Florida; at college in North Carolina",
+      "Florida (New York until Feb 2026)",
+      "New York",
+      "Florida"
+    ],
+    [
+      "Driver's license or state ID",
+      "FL license •••• 3902, expires 2034",
+      "FL license •••• 6115, expires 2033",
+      "",
+      "FL license •••• 2287, requested",
+      "FL ID •••• 7408, expires 2030",
+      "",
+      ""
+    ],
+    [
+      "Bank account for refunds and payments",
+      "Joint checking •••• 6610",
+      "Joint checking •••• 6610",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Name on Social Security record",
+      "",
+      "Maya E. Alvarez (maiden name, not updated)",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Relationship to the account",
+      "Household member",
+      "Household member",
+      "Household member",
+      "Household member",
+      "Household member",
+      "Business partner outside the household",
+      "Trustee or fiduciary"
+    ],
+    [
+      "Client of the firm",
+      "Yes",
+      "Yes",
+      "Yes",
+      "Yes",
+      "Yes",
+      "No",
+      "No"
+    ],
+    [
+      "Primary contact",
+      "Yes",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Billing contact",
+      "No",
+      "Yes",
+      "No",
+      "No",
+      "No",
+      "No",
+      "No"
+    ]
+  ],
+  "Household": [
+    [
+      "Person",
+      "Relationship to Sam",
+      "Kind",
+      "Date of marriage",
+      "Date of divorce or separation",
+      "Parent or guardian",
+      "Months lived with them",
+      "Full-time student",
+      "Permanently disabled",
+      "Claimed by"
+    ],
+    [
+      "Maya",
+      "Wife",
+      "Spouse",
+      "2019-05-25",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Jennifer Carter (not in the account)",
+      "Former wife",
+      "Former spouse",
+      "2004-08-14",
+      "2018-09-10",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Leo",
+      "Son",
+      "Dependent",
+      "",
+      "",
+      "Sam and Maya",
+      "12.0",
+      "No",
+      "No",
+      "Sam and Maya, jointly"
+    ],
+    [
+      "Ava",
+      "Daughter, from Sam's first marriage",
+      "Dependent",
+      "",
+      "",
+      "Sam",
+      "8.0",
+      "Yes",
+      "No",
+      "Sam and Maya, jointly"
+    ],
+    [
+      "Rosa",
+      "Mother-in-law (Maya's mother)",
+      "Dependent",
+      "",
+      "",
+      "Maya",
+      "12.0",
+      "No",
+      "Yes",
+      "Sam and Maya, jointly"
+    ]
+  ],
+  "Links and ownership": [
+    [
+      "Company links",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Person",
+      "Company",
+      "Role",
+      "Title",
+      "Officer",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Sam",
+      "Carter Design Studio LLC",
+      "Partner (owner)",
+      "Managing member and CEO",
+      "Yes",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Daniel Kim",
+      "Carter Design Studio LLC",
+      "Partner (owner)",
+      "Creative director",
+      "Yes",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Maya",
+      "Carter Design Studio LLC",
+      "Employee",
+      "Marketing lead, part time",
+      "No",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Sam",
+      "Carter Holdings LLC",
+      "Partner (owner)",
+      "Managing member",
+      "No",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Maya",
+      "Carter Holdings LLC",
+      "Partner (owner)",
+      "Member",
+      "No",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Maya",
+      "Maya Carter Consulting LLC",
+      "Partner (owner)",
+      "Owner",
+      "No",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Sam",
+      "Carter Family Foundation Inc.",
+      "Director (no such role in the model yet)",
+      "President",
+      "Yes",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Maya",
+      "Carter Family Foundation Inc.",
+      "Director (no such role in the model yet)",
+      "Secretary",
+      "Yes",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Maya",
+      "Rosa Alvarez Family Trust",
+      "Beneficiary (no such role in the model yet)",
+      "",
+      "No",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Ownership, per tax year",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Owner",
+      "Company",
+      "Tax year",
+      "Ownership % at start",
+      "Ownership % at end",
+      "Profit share %",
+      "Loss share %",
+      "Capital share %"
+    ],
+    [
+      "Sam",
+      "Carter Design Studio LLC",
+      "2024.0",
+      "0.7000000000000001",
+      "0.6000000000000001",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Daniel Kim",
+      "Carter Design Studio LLC",
+      "2024.0",
+      "0.30000000000000004",
+      "0.4",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Sam",
+      "Carter Design Studio LLC",
+      "2025.0",
+      "0.6000000000000001",
+      "0.6000000000000001",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Daniel Kim",
+      "Carter Design Studio LLC",
+      "2025.0",
+      "0.4",
+      "0.4",
+      "",
+      "",
+      ""
+    ],
+    [
+      "Sam",
+      "Carter Holdings LLC",
+      "2025.0",
+      "0.5",
+      "0.5",
+      "0.5",
+      "0.5",
+      "0.5"
+    ],
+    [
+      "Maya",
+      "Carter Holdings LLC",
+      "2025.0",
+      "0.5",
+      "0.5",
+      "0.5",
+      "0.5",
+      "0.5"
+    ],
+    [
+      "Carter Holdings LLC",
+      "Bayview Bistro LLC",
+      "2025.0",
+      "0.30000000000000004",
+      "0.30000000000000004",
+      "0.30000000000000004",
+      "0.30000000000000004",
+      "0.25"
+    ],
+    [
+      "Maya",
+      "Maya Carter Consulting LLC",
+      "2025.0",
+      "1.0",
+      "1.0",
+      "",
+      "",
+      ""
+    ]
+  ],
+  "Assets": [
+    [
+      "Asset",
+      "Owner",
+      "Type",
+      "How title is held",
+      "Country",
+      "Account or policy number",
+      "Date acquired",
+      "Cost basis",
+      "Improvements",
+      "Business or rental use %",
+      "Placed in service",
+      "Current value",
+      "Value as of",
+      "Loan balance",
+      "Highest balance in 2025",
+      "Depreciation taken to date",
+      "Date sold",
+      "Sale price",
+      "Selling costs",
+      "Gain or loss",
+      "Source documents"
+    ],
+    [
+      "Miami home, 1200 Bayshore Dr",
+      "Sam and Maya",
+      "Primary home",
+      "Joint",
+      "US",
+      "",
+      "2026-03-20",
+      "1450000.0",
+      "",
+      "0.08",
+      "",
+      "1500000.0",
+      "2026-11-01",
+      "980000.0",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Settlement statement, deed, mortgage statement",
+      ""
+    ],
+    [
+      "Brooklyn condo",
+      "Sam and Maya",
+      "Primary home",
+      "Joint",
+      "US",
+      "",
+      "2016-05-10",
+      "680000.0",
+      "45000.0",
+      "0.0",
+      "",
+      "",
+      "",
+      "0.0",
+      "",
+      "",
+      "2026-02-27",
+      "1150000.0",
+      "69000.0",
+      "356000.0",
+      "Purchase and sale settlement statements, 1099-S, kitchen invoices"
+    ],
+    [
+      "Orlando duplex",
+      "Carter Holdings LLC",
+      "Rental property",
+      "LLC or company",
+      "US",
+      "",
+      "2019-02-15",
+      "410000.0",
+      "28000.0",
+      "1.0",
+      "2019-03-01",
+      "560000.0",
+      "2026-11-01",
+      "255000.0",
+      "",
+      "78000.0",
+      "",
+      "",
+      "",
+      "",
+      "Settlement statement, roof invoice, mortgage statement, property manager reports"
+    ],
+    [
+      "Asheville vacation home",
+      "Sam and Maya",
+      "Vacation home",
+      "Joint",
+      "US",
+      "",
+      "2021-07-01",
+      "525000.0",
+      "15000.0",
+      "0.6000000000000001",
+      "2021-08-01",
+      "640000.0",
+      "2026-11-01",
+      "310000.0",
+      "",
+      "41000.0",
+      "",
+      "",
+      "",
+      "",
+      "Settlement statement, rental platform statements, mortgage statement"
+    ],
+    [
+      "Lisbon apartment",
+      "Sam",
+      "Rental property",
+      "Individual",
+      "Portugal",
+      "",
+      "2022-09-12",
+      "290000.0",
+      "",
+      "1.0",
+      "2022-10-01",
+      "330000.0",
+      "2026-10-01",
+      "0.0",
+      "",
+      "30000.0",
+      "",
+      "",
+      "",
+      "",
+      "Deed (Portuguese), rental agent statements, Portuguese tax filings"
+    ],
+    [
+      "Stowe, Vermont lot",
+      "Sam",
+      "Land",
+      "Individual",
+      "US",
+      "",
+      "2020-06-30",
+      "120000.0",
+      "",
+      "0.0",
+      "",
+      "150000.0",
+      "2026-06-01",
+      "0.0",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Deed, property tax bills"
+    ],
+    [
+      "Company SUV",
+      "Carter Design Studio LLC",
+      "Vehicle",
+      "LLC or company",
+      "US",
+      "",
+      "2024-01-10",
+      "78000.0",
+      "",
+      "0.8500000000000001",
+      "2024-01-10",
+      "52000.0",
+      "2026-11-01",
+      "31000.0",
+      "",
+      "66300.0",
+      "",
+      "",
+      "",
+      "",
+      "Purchase contract, title, loan statement, mileage log"
+    ],
+    [
+      "Maya's car",
+      "Maya",
+      "Vehicle",
+      "Individual",
+      "US",
+      "",
+      "2023-04-02",
+      "42000.0",
+      "",
+      "0.4",
+      "2023-04-02",
+      "28000.0",
+      "2026-11-01",
+      "0.0",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Title, mileage log"
+    ],
+    [
+      "Studio computers and servers",
+      "Carter Design Studio LLC",
+      "Equipment",
+      "LLC or company",
+      "US",
+      "",
+      "2025-03-01",
+      "64000.0",
+      "",
+      "1.0",
+      "2025-03-01",
+      "45000.0",
+      "2026-11-01",
+      "0.0",
+      "",
+      "64000.0",
+      "",
+      "",
+      "",
+      "",
+      "Invoices, depreciation schedule"
+    ],
+    [
+      "Portugal bank account",
+      "Sam",
+      "Bank account",
+      "Individual",
+      "Portugal",
+      "•••• 2290",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "31000.0",
+      "2026-11-30",
+      "",
+      "48500.0",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Monthly bank statements"
+    ],
+    [
+      "Joint brokerage account",
+      "Sam and Maya",
+      "Brokerage account",
+      "Joint",
+      "US",
+      "•••• 5521",
+      "",
+      "610000.0",
+      "",
+      "",
+      "",
+      "845000.0",
+      "2026-11-30",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Year-end statements, 1099-B"
+    ],
+    [
+      "Sam's 401(k)",
+      "Sam",
+      "Retirement account",
+      "Individual",
+      "US",
+      "•••• 0912",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "412000.0",
+      "2026-11-30",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Quarterly statements"
+    ],
+    [
+      "Sam's rollover IRA",
+      "Sam",
+      "Retirement account",
+      "Individual",
+      "US",
+      "•••• 4408",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "238000.0",
+      "2026-11-30",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Year-end statement, Form 5498"
+    ],
+    [
+      "Maya's SEP IRA",
+      "Maya",
+      "Retirement account",
+      "Individual",
+      "US",
+      "•••• 3317",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "96000.0",
+      "2026-11-30",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Year-end statement, Form 5498"
+    ],
+    [
+      "Maya's Roth IRA",
+      "Maya",
+      "Retirement account",
+      "Individual",
+      "US",
+      "•••• 8850",
+      "",
+      "52000.0",
+      "",
+      "",
+      "",
+      "71000.0",
+      "2026-11-30",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Year-end statement, Form 5498"
+    ],
+    [
+      "Crypto: exchange account and hardware wallet",
+      "Sam",
+      "Crypto",
+      "Individual",
+      "US",
+      "•••• 1044",
+      "",
+      "41000.0",
+      "",
+      "",
+      "",
+      "86000.0",
+      "2026-11-30",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Exchange statements, wallet records, 1099-DA"
+    ],
+    [
+      "Whole life insurance policy",
+      "Sam",
+      "Life insurance",
+      "Individual",
+      "US",
+      "•••• 7730",
+      "2014-01-01",
+      "",
+      "",
+      "",
+      "",
+      "64000.0",
+      "2026-01-01",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Annual policy statement"
+    ],
+    [
+      "30% of Bayview Bistro LLC",
+      "Carter Holdings LLC",
+      "Business interest",
+      "LLC or company",
+      "US",
+      "",
+      "2021-05-01",
+      "300000.0",
+      "",
+      "",
+      "",
+      "340000.0",
+      "2026-06-01",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Purchase agreement, Bayview operating agreement, K-1s"
+    ]
+  ],
+  "Logins": [
+    [
+      "Belongs to",
+      "System",
+      "Institution or product",
+      "Account last 4",
+      "Username",
+      "Password",
+      "Who gets the login codes",
+      "Access type",
+      "Last updated",
+      "Notes"
+    ],
+    [
+      "Carter Design Studio LLC",
+      "Bookkeeping software",
+      "Cloud accounting software",
+      "",
+      "Firm's own accountant login",
+      "",
+      "",
+      "Accountant user",
+      "2026-12-04",
+      "Firm invited as accountant user"
+    ],
+    [
+      "Carter Design Studio LLC",
+      "Bank",
+      "Business checking",
+      "7781.0",
+      "s••••@example.com",
+      "•••••••• (encrypted)",
+      "Sam",
+      "Client's own login",
+      "2026-12-04",
+      ""
+    ],
+    [
+      "Carter Design Studio LLC",
+      "Payroll",
+      "Online payroll service",
+      "",
+      "Firm's own accountant login",
+      "",
+      "",
+      "Accountant user",
+      "2026-12-04",
+      ""
+    ],
+    [
+      "Carter Holdings LLC",
+      "Bank",
+      "Holdings checking",
+      "2203.0",
+      "m••••@example.com",
+      "•••••••• (encrypted)",
+      "Maya",
+      "Client's own login",
+      "2026-12-04",
+      ""
+    ],
+    [
+      "Maya Carter Consulting LLC",
+      "Bookkeeping software",
+      "Cloud accounting software",
+      "",
+      "Firm's own accountant login",
+      "",
+      "",
+      "Accountant user",
+      "2026-12-04",
+      ""
+    ],
+    [
+      "Sam and Maya",
+      "Brokerage",
+      "Joint brokerage account",
+      "5521.0",
+      "s••••",
+      "•••••••• (encrypted)",
+      "Sam",
+      "Read-only connection",
+      "2026-12-04",
+      "View-only access for statements"
+    ],
+    [
+      "Sam",
+      "IRS online account",
+      "IRS",
+      "",
+      "s••••",
+      "•••••••• (encrypted)",
+      "Sam",
+      "Client's own login",
+      "2026-12-04",
+      "Used to check the 2024 CP2000"
+    ],
+    [
+      "Sam",
+      "Bank",
+      "Portugal bank account",
+      "2290.0",
+      "s••••",
+      "•••••••• (encrypted)",
+      "Sam",
+      "Client's own login",
+      "2026-12-04",
+      "Codes go by text to his Portuguese number"
+    ],
+    [
+      "Carter Family Foundation Inc.",
+      "Bank",
+      "Foundation checking",
+      "3366.0",
+      "m••••@example.com",
+      "•••••••• (encrypted)",
+      "Maya",
+      "Client's own login",
+      "2026-12-04",
+      ""
+    ]
+  ],
+  "Request": [
+    [
+      "Ref",
+      "What we asked the Carters for",
+      "Status",
+      "Notes",
+      ""
+    ],
+    [
+      "Q0",
+      "Situation questions for the household and each company",
+      "Answered",
+      "22 of 23 household answers are yes",
+      ""
+    ],
+    [
+      "Q1",
+      "Contact details for Sam, Maya, Ava and Rosa",
+      "Answered",
+      "",
+      ""
+    ],
+    [
+      "Q2",
+      "Marriage date; Sam's 2018 divorce date",
+      "Answered",
+      "",
+      ""
+    ],
+    [
+      "Q3",
+      "Leo, Ava and Rosa: relationship, months lived with them, student, disabled, who claims them",
+      "Answered",
+      "Ava lived with them 8 months",
+      ""
+    ],
+    [
+      "Q4",
+      "Move from New York to Florida and its date",
+      "Answered",
+      "February 2026, so both states apply for 2026",
+      ""
+    ],
+    [
+      "Q5",
+      "Each business: role, title, addresses, states, parent company",
+      "Answered",
+      "Includes Daniel Kim and the foundation",
+      ""
+    ],
+    [
+      "Q6",
+      "Employees, payroll and bookkeeping for each business",
+      "Answered",
+      "",
+      ""
+    ],
+    [
+      "Q7",
+      "List of everything they own",
+      "Answered",
+      "18 assets",
+      ""
+    ],
+    [
+      "Q8",
+      "Vehicle miles for the SUV and Maya's car; Maya's home office size",
+      "Answered",
+      "",
+      ""
+    ],
+    [
+      "Q9",
+      "IP PIN and self-select PIN",
+      "Answered",
+      "Sam has an IRS IP PIN",
+      ""
+    ],
+    [
+      "Q10",
+      "Goals and expected changes",
+      "Answered",
+      "Selling 20% of Carter Design in 2027",
+      ""
+    ],
+    [
+      "Q11",
+      "Logins: business and foundation banks, the Portugal bank, the brokerage, Sam's IRS account; accountant-user invites for bookkeeping and payroll",
+      "Answered",
+      "9 logins; 3 through accountant-user invites",
+      ""
+    ],
+    [
+      "D1",
+      "Driver's licenses or IDs: Sam, Maya, Ava, Rosa",
+      "Partly received",
+      "Ava's still missing",
+      ""
+    ],
+    [
+      "D2",
+      "Social Security cards: Sam, Maya, Leo, Ava, Rosa",
+      "Received",
+      "Maya's shows her maiden name",
+      ""
+    ],
+    [
+      "D3",
+      "Voided check for joint checking",
+      "Received",
+      "",
+      ""
+    ],
+    [
+      "D4",
+      "Personal returns 2023 to 2025: federal, New York, North Carolina (vacation rental)",
+      "Received",
+      "",
+      ""
+    ],
+    [
+      "D5",
+      "Form 8821: Sam, Maya, Carter Design, Carter Holdings, Maya Carter Consulting",
+      "Sent for signature",
+      "",
+      ""
+    ],
+    [
+      "D6",
+      "IRS and state letters: CP2000 for 2024, New York notice, IP PIN letter",
+      "Received",
+      "",
+      ""
+    ],
+    [
+      "D7",
+      "Formation documents, EIN letters, S election letter, registrations in NY, FL, CA and NC, sales tax registration",
+      "Received",
+      "",
+      ""
+    ],
+    [
+      "D8",
+      "Operating agreements: Carter Design (with the 2024 amendment), Carter Holdings, Bayview Bistro",
+      "Partly received",
+      "Bayview's agreement requested from its managing partner",
+      ""
+    ],
+    [
+      "D9",
+      "Business filings 2023 to 2025: 1120-S with K-1s, 1065 with K-1s, Bayview K-1s, state, sales tax and PTET returns, depreciation schedules",
+      "Partly received",
+      "Bayview's 2025 K-1 not issued yet",
+      ""
+    ],
+    [
+      "D10",
+      "Detailed P&L and balance sheet: Carter Design, Carter Holdings, Maya Carter Consulting",
+      "Received",
+      "",
+      ""
+    ],
+    [
+      "D11",
+      "Payroll reports for Carter Design (NY, FL, CA) and the nanny; 1099s issued",
+      "Received",
+      "",
+      ""
+    ],
+    [
+      "D12",
+      "Documents for all 18 assets",
+      "Partly received",
+      "Lisbon deed needs translation; Vermont deed missing",
+      ""
+    ],
+    [
+      "S1",
+      "Death certificate",
+      "Not needed",
+      "",
+      ""
+    ],
+    [
+      "S2",
+      "Foundation: IRS determination letter and prior 990-PFs",
+      "Received",
+      "",
+      ""
+    ],
+    [
+      "S3",
+      "Trust agreement and Maya's K-1s from the family trust",
+      "Requested",
+      "From Carlos Alvarez, the trustee",
+      ""
+    ],
+    [
+      "F1",
+      "Secretary of State lookups in NY, FL, CA and NC",
+      "Done",
+      "",
+      ""
+    ],
+    [
+      "F2",
+      "Spouse and dependent links; client since date",
+      "Done",
+      "",
+      ""
+    ]
+  ],
+  "Dropdown options": [
+    [
+      "Yes",
+      "Answered",
+      "",
+      "",
+      ""
+    ],
+    [
+      "No",
+      "Received",
+      "",
+      "",
+      ""
+    ],
+    [
+      "",
+      "Partly received",
+      "",
+      "",
+      ""
+    ],
+    [
+      "",
+      "Requested",
+      "",
+      "",
+      ""
+    ],
+    [
+      "",
+      "Sent for signature",
+      "",
+      "",
+      ""
+    ],
+    [
+      "",
+      "Not needed",
+      "",
+      "",
+      ""
+    ],
+    [
+      "",
+      "Done",
+      "",
+      "",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "account_id": "FK → accounts · required",
+  "full_legal_name": "string",
+  "filing_status": {
+    "type": "dropdown",
+    "options": [
+      "Single",
+      "Married filing jointly",
+      "Married filing separately",
+      "Head of household",
+      "Qualifying surviving spouse"
+    ]
+  },
+  "state_of_residence": "string",
+  "personal_situation": {
+    "type": "multiselect",
+    "options": [
+      "Owns a home",
+      "Owns rental real estate",
+      "Owns other investment real estate",
+      "Investments: stocks, crypto, brokerage accounts",
+      "W-2 job outside their own business",
+      "Other self-employment or 1099 income",
+      "Retirement accounts",
+      "Spouse has income",
+      "Income or property in another state or country"
+    ]
+  },
+  "marital_status": {
+    "has_marital_history": true,
+    "relationships": [
+      {"name": "Maya", "status": "married", "from": "2019", "to": null},
+      {"name": "Jennifer", "status": "divorced", "from": null, "to": "2018"}
+    ]
+  },
+  "dependents": {
+    "has_children_or_dependents": true,
+    "dependents_count": "number",
+    "dependents_list": [
+      {"name": "Leo", "age": 6, "relationship": "child"},
+      {"name": "Ava", "age": 20, "relationship": "child"},
+      {"name": "Rosa", "age": 75, "relationship": "parent"}
+    ]
+  },
+  "household_employees": {
+    "pays_household_employees": true,
+    "employees_list": [
+      {"job_type": "Nanny", "annual_payment": 38000}
+    ]
+  },
+  "relocated_recently": {
+    "location_from": "New York",
+    "location_to": "Florida",
+    "relocated_date": "2026-02"
+  },
+  "homeownership": {
+    "owns_home": true,
+    "properties": [
+      {"location": "Miami", "bought_date": "2026-03"}
+    ]
+  },
+  "property_sales": {
+    "sold_property_last_3_years": true,
+    "properties_sold": [
+      {"location": "Brooklyn condo", "sold_date": "2026-02"}
+    ]
+  },
+  "investment_properties": {
+    "owns_rental_vacation_land": true,
+    "details": "Orlando duplex (Carter Holdings), Asheville vacation home, Lisbon apartment, Vermont land"
+  },
+  "business_involvement": {
+    "owns_or_works_business": true,
+    "details": "Carter Design Studio, Carter Holdings, Maya Carter Consulting; Carter Family Foundation"
+  },
+  "k1_income": {
+    "receives_k1s": true,
+    "details": "From Carter Design and Carter Holdings; Holdings gets one from Bayview Bistro; Maya gets one from Alvarez Family Trust"
+  },
+  "freelance_gig_work": {
+    "has_freelance_gig_income": true,
+    "details": "Maya sells prints online (1099-K)"
+  },
+  "brokerage_accounts": {
+    "has_investment_accounts": true,
+    "details": "Joint brokerage account"
+  },
+  "crypto_assets": {
+    "has_crypto_digital_assets": true,
+    "details": "Sam: exchange account and hardware wallet"
+  },
+  "retirement_accounts": {
+    "has_retirement_accounts": true,
+    "details": "Sam: 401(k) and rollover IRA; Maya: SEP IRA and Roth IRA"
+  },
+  "social_security_pension": {
+    "receives_ss_or_pension": true,
+    "details": "Rosa receives Social Security"
+  },
+  "hsa_fsa": {
+    "has_health_savings_account": true,
+    "details": "Family HSA through Carter Design's health plan"
+  },
+  "marketplace_insurance": {
+    "has_marketplace_health_insurance": false,
+    "details": null
+  },
+  "tuition_student_loans": {
+    "paying_tuition_or_loans": true,
+    "details": "Ava's tuition; Maya's student loans"
+  },
+  "foreign_assets": {
+    "has_foreign_accounts_assets": true,
+    "details": "Sam: bank account and apartment in Portugal"
+  },
+  "foreign_income": {
+    "has_foreign_income": true,
+    "details": "Rent from Lisbon apartment"
+  },
+  "charitable_giving": {
+    "has_significant_charitable_giving": true,
+    "details": "Gave appreciated stock to family foundation"
+  },
+  "trusts": {
+    "involved_with_trusts": true,
+    "details": "Maya is beneficiary of Alvarez Family Trust"
+  },
+  "tax_issues": {
+    "has_open_tax_issues": true,
+    "details": "IRS CP2000 for 2024 (unreported 1099-K); New York notice on 2024 return"
+  },
+  "expected_changes": {
+    "expects_big_changes": true,
+    "details": "Plan to sell 20% of Carter Design in 2027; may buy second rental"
+  },
+  "archived": "boolean · never hard-delete"
+}

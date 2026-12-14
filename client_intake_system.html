@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Intake System · Carter Example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a1220;
+  --bg2: #0d1728;
+  --panel: #121c30;
+  --panel2: #172338;
+  --ink: #e8eefc;
+  --muted: #93a1bb;
+  --faint: #6b7a96;
+  --line: #2a3a55;
+  --accent: #3db8a8;
+  --accent2: #5ec8ff;
+  --warn: #e8b86d;
+  --danger: #e88b8b;
+  --ok: #6dcea0;
+  --partial: #e8b86d;
+  --wait: #8eb4e8;
+  --display: "Sora", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius: 14px;
+  --shadow: 0 16px 40px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font: 400 15px/1.55 var(--body);
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(61,184,168,.12), transparent 55%),
+    radial-gradient(700px 400px at -10% 20%, rgba(94,200,255,.08), transparent 50%),
+    linear-gradient(180deg, #0e1a2c, var(--bg) 40%, #070e18);
+  min-height: 100vh;
+}
+header {
+  position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(16px);
+  background: rgba(10,18,32,.92);
+  border-bottom: 1px solid #24344f;
+  padding: 14px 20px 10px;
+}
+.top {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  align-items: flex-start; margin-bottom: 12px;
+}
+.brand .kicker {
+  margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent);
+}
+.brand h1 {
+  margin: 0; font-family: var(--display); font-size: clamp(20px, 3vw, 28px);
+  letter-spacing: -.03em; line-height: 1.15;
+}
+.brand p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; max-width: 70ch; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip {
+  font-size: 12px; color: var(--muted); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px;
+}
+.chip kbd {
+  font-family: var(--mono); font-size: 11px; background: #1a2740;
+  border: 1px solid #344563; border-radius: 5px; padding: 1px 5px; color: var(--ink);
+}
+nav { display: flex; gap: 6px; flex-wrap: wrap; }
+nav button {
+  appearance: none; border: 1px solid #344563; background: #152238;
+  color: var(--muted); font: 600 12.5px var(--body); padding: 8px 12px;
+  border-radius: 999px; cursor: pointer; transition: .15s ease;
+}
+nav button:hover { color: var(--ink); border-color: #4a6084; }
+nav button.active {
+  background: #1a3d3a; border-color: var(--accent); color: #fff;
+}
+.progress { height: 3px; background: #1a2740; border-radius: 99px; margin-top: 12px; overflow: hidden; }
+.progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .25s ease; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 22px 18px 80px; }
+.section { display: none; animation: fade .22s ease; }
+.section.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+.section-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 16px; }
+.section-head h2 { margin: 0 0 6px; font-family: var(--display); font-size: clamp(22px, 3vw, 30px); letter-spacing: -.03em; }
+.section-head .sub { margin: 0; color: var(--muted); max-width: 72ch; }
+.pill {
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: #c8fff4; background: #163532; border: 1px solid #2f6b63; border-radius: 999px; padding: 7px 11px; white-space: nowrap;
+}
+
+.pipeline {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+}
+.step {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+  position: relative;
+}
+.step .n {
+  font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .04em; margin-bottom: 6px;
+}
+.step strong { display: block; font-family: var(--display); font-size: 14px; margin-bottom: 4px; }
+.step p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.step.phase-a { border-color: #2f6b63; }
+.step.phase-b { border-color: #3a5f8a; }
+.step.phase-c { border-color: #6b5a2f; }
+.step.phase-d { border-color: #4a4a6a; }
+
+.flow-rail {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.flow-rail .node {
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; font-size: 13px; font-weight: 600;
+}
+.flow-rail .node b { color: var(--accent); font-family: var(--mono); font-size: 11px; margin-right: 6px; }
+.flow-rail .arrow { color: var(--faint); font-size: 18px; }
+
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.card h3, .block-title {
+  font-family: var(--display); font-size: 15px; margin: 0 0 10px; color: #dbe8ff;
+}
+.block-title { margin-top: 4px; }
+.lede { color: var(--warn); font-size: 13.5px; background: #211c14; border-left: 4px solid var(--warn); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.story p { color: #d5deed; margin: 0 0 10px; }
+.gaps { margin: 0; padding-left: 20px; color: #d5deed; }
+.gaps li { margin: 8px 0; }
+.hint-line { color: var(--muted); font-size: 13px; margin: -4px 0 12px; }
+
+.kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.kv {
+  display: flex; flex-direction: column; gap: 4px;
+  background: rgba(255,255,255,.03); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px;
+}
+.kv:hover { border-color: var(--line); }
+.kv .k { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .02em; }
+.kv .v { font-size: 13.5px; color: var(--ink); }
+
+.table-wrap {
+  overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: #0d1524;
+}
+table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 12.5px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid #24344f; text-align: left; vertical-align: top; }
+thead th { background: #152238; color: #b9d0f2; font-weight: 600; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+tbody th { background: #121c30; color: #dbe8ff; font-weight: 600; min-width: 140px; }
+td { color: #c5d2e8; }
+caption { caption-side: top; text-align: left; padding: 10px 12px; font-family: var(--display); font-weight: 700; color: var(--muted); }
+tr:hover td, tr:hover th[scope] { background: rgba(61,184,168,.04); }
+.warn-cell { color: var(--warn) !important; }
+.yes { color: var(--ok) !important; }
+.no { color: var(--faint) !important; }
+
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px;
+  padding: 3px 8px; border: 1px solid transparent;
+}
+.badge.yes, .badge.ok { background: rgba(109,206,160,.14); color: var(--ok); border-color: rgba(109,206,160,.35); }
+.badge.no, .badge.muted { background: #1a2438; color: var(--faint); border-color: #31405c; }
+.badge.partial { background: rgba(232,184,109,.14); color: var(--partial); border-color: rgba(232,184,109,.35); }
+.badge.wait { background: rgba(142,180,232,.14); color: var(--wait); border-color: rgba(142,180,232,.35); }
+
+.req-group { margin-bottom: 16px; }
+.req-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
+.req-head h3 { margin: 0; font-family: var(--display); font-size: 15px; }
+.req-head span { color: var(--muted); font-size: 12.5px; }
+.req-list { display: grid; gap: 8px; }
+.req-item {
+  display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: start;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+}
+.req-item .ref { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; padding-top: 2px; }
+.req-item .what strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+.req-item .what small { display: block; color: var(--muted); font-size: 12.5px; }
+.req-item.ok { border-color: rgba(109,206,160,.28); }
+.req-item.partial { border-color: rgba(232,184,109,.28); }
+.req-item.wait { border-color: rgba(142,180,232,.28); }
+
+.rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.rule {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+}
+.rule .tag {
+  font-family: var(--mono); font-size: 10.5px; color: var(--accent2); letter-spacing: .06em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.rule strong { display: block; font-family: var(--display); font-size: 14px; margin-bottom: 6px; }
+.rule p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.stat {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center;
+}
+.stat b { display: block; font-family: var(--display); font-size: 26px; color: var(--accent); letter-spacing: -.03em; }
+.stat span { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+.note {
+  border-left: 4px solid var(--warn); padding: 12px 14px; background: #211c14; color: #f0dfc0;
+  border-radius: 0 10px 10px 0; margin: 14px 0 0; font-size: 13.5px;
+}
+.note b { color: var(--warn); }
+
+footer { text-align: center; color: #7a889f; font-size: 12.5px; padding: 8px 16px 28px; }
+
+@media (max-width: 900px) {
+  .pipeline, .kv-grid, .rule-grid, .stat-row { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  header { position: static; }
+  .req-item { grid-template-columns: 48px 1fr; }
+  .req-item .st { grid-column: 2; }
+}
+@media print {
+  header { position: static; }
+  nav, .progress, .chip { display: none !important; }
+  .section { display: block !important; page-break-after: always; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <p class="kicker">Max Return · Intake operating system</p>
+      <h1>How we take a client into the system</h1>
+      <p>Filled example from <b>Untitled 2.numbers</b> — Carter household. Shows what to ask, in what order, and where each answer lands.</p>
+    </div>
+    <div class="tools">
+      <span class="chip"><kbd>←</kbd> <kbd>→</kbd> navigate</span>
+      <span class="chip">Example · fictional data</span>
+    </div>
+  </div>
+  <nav id="tabs" aria-label="Intake sections">
+    <button class="active" data-i="0">00 · Order</button>
+    <button data-i="1">01 · Collect</button>
+    <button data-i="2">02 · Account</button>
+    <button data-i="3">03 · People</button>
+    <button data-i="4">04 · Household</button>
+    <button data-i="5">05 · Situation</button>
+    <button data-i="6">06 · Companies</button>
+    <button data-i="7">07 · Links</button>
+    <button data-i="8">08 · Assets</button>
+    <button data-i="9">09 · Logins</button>
+    <button data-i="10">10 · Requests</button>
+    <button data-i="11">11 · Story</button>
+  </nav>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</header>
+
+<main>
+  <!-- 00 ORDER -->
+  <section class="section active" id="s0">
+    <div class="section-head">
+      <div>
+        <h2>Fill order · what before what</h2>
+        <p class="sub">Nothing nested can exist before its parent. Follow this sequence for every new client — staff or portal.</p>
+      </div>
+      <span class="pill">System rule</span>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><b>1</b><span>Account shell first</span></div>
+      <div class="stat"><b>7</b><span>People in Carter example</span></div>
+      <div class="stat"><b>6</b><span>Company / entity records</span></div>
+      <div class="stat"><b>18</b><span>Assets listed</span></div>
+    </div>
+
+    <div class="flow-rail" aria-label="Dependency order">
+      <div class="node"><b>1</b>Account</div><span class="arrow">→</span>
+      <div class="node"><b>2</b>People</div><span class="arrow">→</span>
+      <div class="node"><b>3</b>Household links</div><span class="arrow">→</span>
+      <div class="node"><b>4</b>Situation (HH)</div><span class="arrow">→</span>
+      <div class="node"><b>5</b>Companies</div><span class="arrow">→</span>
+      <div class="node"><b>6</b>Situation (Co)</div><span class="arrow">→</span>
+      <div class="node"><b>7</b>Ownership links</div><span class="arrow">→</span>
+      <div class="node"><b>8</b>Assets</div><span class="arrow">→</span>
+      <div class="node"><b>9</b>Logins</div><span class="arrow">→</span>
+      <div class="node"><b>10</b>Documents</div>
+    </div>
+
+    <div class="rule-grid">
+      <div class="rule">
+        <div class="tag">Before People</div>
+        <strong>Account must exist</strong>
+        <p>Name, status, assigned team / partner, primary contact placeholder. Authorizations (8821) can start after people exist.</p>
+      </div>
+      <div class="rule">
+        <div class="tag">Before Household</div>
+        <strong>People rows must exist</strong>
+        <p>Spouse, dependents, former spouse references need person records (or “not in account” notes). Claimed-by points at people.</p>
+      </div>
+      <div class="rule">
+        <div class="tag">Before company situation</div>
+        <strong>Create every entity</strong>
+        <p>Client companies + related non-client entities (Bayview, trust). Then answer employees / sales tax / loans per company.</p>
+      </div>
+      <div class="rule">
+        <div class="tag">Before assets &amp; logins</div>
+        <strong>Owners must be linked</strong>
+        <p>Asset owner = Individual or Company already in the Account. Login “Belongs to” uses the same IDs.</p>
+      </div>
+      <div class="rule">
+        <div class="tag">Non-clients</div>
+        <strong>Still create a People/Company row</strong>
+        <p>Daniel (co-owner) and Carlos (trustee) are marked <b>Client of the firm = No</b>. Needed for ownership and trust links.</p>
+      </div>
+      <div class="rule">
+        <div class="tag">Documents last</div>
+        <strong>Request after answers</strong>
+        <p>Situation answers drive which docs to ask for (D1–D12). Don’t dump a 40-item list before you know what exists.</p>
+      </div>
+    </div>
+
+    <div class="note"><b>One Account = one household container.</b> Individuals and Companies hang under it. Documents and Activity Log attach to the Account (or a specific profile), never as free-floating columns.</div>
+  </section>
+
+  <!-- 01 COLLECT -->
+  <section class="section" id="s1">
+    <div class="section-head">
+      <div>
+        <h2>How we get data from the client</h2>
+        <p class="sub">Four phases. Questions first, then documents, then special items, then firm-only tasks. Statuses match the Numbers Request sheet.</p>
+      </div>
+      <span class="pill">Client → Firm</span>
+    </div>
+
+    <div class="pipeline">
+      <div class="step phase-a">
+        <div class="n">Phase A</div>
+        <strong>Interview / form</strong>
+        <p>Q0–Q11. Yes/No situation + contact, marriage, move, businesses, assets list, miles, PINs, goals, login inventory.</p>
+      </div>
+      <div class="step phase-b">
+        <div class="n">Phase B</div>
+        <strong>Document vault</strong>
+        <p>D1–D12. IDs, SSNs, returns, 8821, formation docs, operating agreements, P&amp;Ls, payroll, asset docs.</p>
+      </div>
+      <div class="step phase-c">
+        <div class="n">Phase C</div>
+        <strong>Conditional</strong>
+        <p>S1–S3. Death certificate only if needed; foundation 990-PF; trust agreement from the trustee.</p>
+      </div>
+      <div class="step phase-d">
+        <div class="n">Phase D</div>
+        <strong>Firm side</strong>
+        <p>F1–F2. Secretary of State lookups; wire spouse/dependent links and client-since date in the system.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Channel playbook</h3>
+      <div class="rule-grid" style="margin:0">
+        <div class="rule" style="box-shadow:none">
+          <div class="tag">Portal form</div>
+          <strong>Situation + contact</strong>
+          <p>Client answers household/company yes-no with detail fields. Saves into Individual / Company intake JSON.</p>
+        </div>
+        <div class="rule" style="box-shadow:none">
+          <div class="tag">Upload requests</div>
+          <strong>Documents module</strong>
+          <p>Each D-item becomes a Document request on the Account. Status: Requested → Partly received → Received.</p>
+        </div>
+        <div class="rule" style="box-shadow:none">
+          <div class="tag">Secure note / call</div>
+          <strong>Logins &amp; PINs</strong>
+          <p>Never store plaintext passwords in tables. Encrypted vault + who receives MFA codes.</p>
+        </div>
+        <div class="rule" style="box-shadow:none">
+          <div class="tag">Staff entry</div>
+          <strong>Ownership % / tax year</strong>
+          <p>Often from K-1s and operating agreements after upload — not something the client types first.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note"><b>Rule:</b> Don’t ask for Bayview’s operating agreement until Situation says they own a stake. Don’t ask for trust K-1s until “trust / beneficiary” = Yes.</div>
+  </section>
+
+  <!-- 02 ACCOUNT -->
+  <section class="section" id="s2">
+    <div class="section-head">
+      <div>
+        <h2>02 · Account shell</h2>
+        <p class="sub">Create this first. Carter example is Status = Onboarding, client since Dec 2026.</p>
+      </div>
+      <span class="pill">Parent record</span>
+    </div>
+    <div class="card">
+      <h3>Account fields (filled)</h3>
+      <div class="kv-grid">
+<div class="kv"><span class="k">Account name</span><span class="v">Carter household</span></div>
+<div class="kv"><span class="k">Status</span><span class="v">Onboarding</span></div>
+<div class="kv"><span class="k">Client since</span><span class="v">2026-12-01</span></div>
+<div class="kv"><span class="k">Previous system numbers</span><span class="v">None (new client)</span></div>
+<div class="kv"><span class="k">Partner in charge</span><span class="v">J. Rivera (fictional partner)</span></div>
+<div class="kv"><span class="k">Tax preparer</span><span class="v">L. Chen (fictional preparer)</span></div>
+<div class="kv"><span class="k">Firm bookkeeper</span><span class="v">None: Carter Design uses an outside bookkeeper</span></div>
+<div class="kv"><span class="k">Primary contact</span><span class="v">Sam</span></div>
+<div class="kv"><span class="k">Billing contact</span><span class="v">Maya</span></div>
+<div class="kv"><span class="k">Communication preference</span><span class="v">Text</span></div>
+<div class="kv"><span class="k">Document delivery method</span><span class="v">Portal</span></div>
+<div class="kv"><span class="k">Invoice delivery method</span><span class="v">Email</span></div>
+<div class="kv"><span class="k">Payment terms</span><span class="v">Due on receipt</span></div>
+<div class="kv"><span class="k">Billing notes</span><span class="v">Carter Design billed separately from the household; the foundation billed once a year</span></div>
+<div class="kv"><span class="k">Tags</span><span class="v">Multi-entity, Foreign assets, Open IRS notice</span></div>
+<div class="kv"><span class="k">Internal notes</span><span class="v">Planning a sale of 20% of Carter Design in 2027</span></div>
+<div class="kv"><span class="k">Form</span><span class="v">For</span></div>
+<div class="kv"><span class="k">8821.0</span><span class="v">Sam</span></div>
+<div class="kv"><span class="k">8821.0</span><span class="v">Maya</span></div>
+<div class="kv"><span class="k">8821.0</span><span class="v">Carter Design Studio LLC</span></div>
+<div class="kv"><span class="k">8821.0</span><span class="v">Carter Holdings LLC</span></div>
+<div class="kv"><span class="k">8821.0</span><span class="v">Maya Carter Consulting LLC</span></div>
+</div>
+      <h3 class="block-title" style="margin-top:18px">Authorizations (Form 8821)</h3><div class="table-wrap"><table>
+<thead><tr><th>Form</th><th>For</th><th>Signed date</th><th>Years covered</th><th>Status</th></tr></thead>
+<tbody>
+<tr><th scope='row'>8821.0</th><td>Sam</td><td></td><td>2023 to 2026</td><td>Sent for signature</td></tr>
+<tr><th scope='row'>8821.0</th><td>Maya</td><td></td><td>2023 to 2026</td><td>Sent for signature</td></tr>
+<tr><th scope='row'>8821.0</th><td>Carter Design Studio LLC</td><td></td><td>2023 to 2026</td><td>Sent for signature</td></tr>
+<tr><th scope='row'>8821.0</th><td>Carter Holdings LLC</td><td></td><td>2023 to 2026</td><td>Sent for signature</td></tr>
+<tr><th scope='row'>8821.0</th><td>Maya Carter Consulting LLC</td><td></td><td>2023 to 2026</td><td>Sent for signature</td></tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 03 PEOPLE -->
+  <section class="section" id="s3">
+    <div class="section-head">
+      <div>
+        <h2>03 · People</h2>
+        <p class="sub">Every human who matters — clients and non-clients. Scroll sideways on mobile.</p>
+      </div>
+      <span class="pill">Individuals</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="table-wrap"><table class="people"><thead><tr><th>Field</th>
+<th>Sam</th>
+<th>Maya</th>
+<th>Leo</th>
+<th>Ava</th>
+<th>Rosa</th>
+<th>Daniel Kim</th>
+<th>Carlos Alvarez</th>
+</tr></thead><tbody>
+<tr>
+<th scope='row'>Role in the account</th>
+<td>Primary client</td>
+<td>Spouse</td>
+<td>Dependent</td>
+<td>Dependent</td>
+<td>Dependent</td>
+<td class="warn-cell">Not a client: co-owner of Carter Design</td>
+<td class="warn-cell">Not a client: trustee of the family trust</td>
+</tr>
+<tr>
+<th scope='row'>First name</th>
+<td>Samuel</td>
+<td>Maya</td>
+<td>Leo</td>
+<td>Ava</td>
+<td>Rosa</td>
+<td>Daniel</td>
+<td>Carlos</td>
+</tr>
+<tr>
+<th scope='row'>Middle name</th>
+<td>James</td>
+<td>Elena</td>
+<td>Thomas</td>
+<td>Grace</td>
+<td>Maria</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Last name</th>
+<td>Carter</td>
+<td>Carter</td>
+<td>Carter</td>
+<td>Carter</td>
+<td>Alvarez</td>
+<td>Kim</td>
+<td>Alvarez</td>
+</tr>
+<tr>
+<th scope='row'>Suffix</th>
+<td>Jr.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Preferred name</th>
+<td>Sam</td>
+<td>Maya</td>
+<td>Leo</td>
+<td>Ava</td>
+<td>Rosa</td>
+<td>Dan</td>
+<td>Carlos</td>
+</tr>
+<tr>
+<th scope='row'>Date of birth</th>
+<td>1979-04-12</td>
+<td>1982-09-30</td>
+<td>2020-06-05</td>
+<td>2006-01-18</td>
+<td>1951-11-02</td>
+<td>1984-02-14</td>
+<td>1976-07-21</td>
+</tr>
+<tr>
+<th scope='row'>SSN or ITIN</th>
+<td>•••-••-4821</td>
+<td>•••-••-7730</td>
+<td>•••-••-1196</td>
+<td>•••-••-5543</td>
+<td>•••-••-0388</td>
+<td>•••-••-6612</td>
+<td>•••-••-2257</td>
+</tr>
+<tr>
+<th scope='row'>SSN last 4</th>
+<td>4821</td>
+<td>7730</td>
+<td>1196</td>
+<td>5543</td>
+<td>0388</td>
+<td>6612</td>
+<td>2257</td>
+</tr>
+<tr>
+<th scope='row'>Citizenship or residency</th>
+<td>US citizen</td>
+<td>US citizen</td>
+<td>US citizen</td>
+<td>US citizen</td>
+<td>Resident alien</td>
+<td>US citizen</td>
+<td>US citizen</td>
+</tr>
+<tr>
+<th scope='row'>Occupation</th>
+<td>Designer and business owner</td>
+<td>Marketing consultant</td>
+<td></td>
+<td>Student</td>
+<td>Retired</td>
+<td>Designer</td>
+<td>Attorney</td>
+</tr>
+<tr>
+<th scope='row'>Date of death</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Email</th>
+<td>sam@example.com</td>
+<td>maya@example.com</td>
+<td></td>
+<td>ava@example.com</td>
+<td>rosa@example.com</td>
+<td>dan@example.com</td>
+<td>carlos@example.com</td>
+</tr>
+<tr>
+<th scope='row'>Mobile phone</th>
+<td>(305) 555-0142</td>
+<td>(305) 555-0187</td>
+<td></td>
+<td>(828) 555-0133</td>
+<td>(305) 555-0164</td>
+<td>(718) 555-0121</td>
+<td>(305) 555-0119</td>
+</tr>
+<tr>
+<th scope='row'>Preferred contact method</th>
+<td>Text</td>
+<td>Email</td>
+<td></td>
+<td>Email</td>
+<td>Phone</td>
+<td>Email</td>
+<td>Email</td>
+</tr>
+<tr>
+<th scope='row'>Mailing address</th>
+<td>1200 Bayshore Dr, Miami, FL 33131</td>
+<td>1200 Bayshore Dr, Miami, FL 33131</td>
+<td>1200 Bayshore Dr, Miami, FL 33131</td>
+<td>1200 Bayshore Dr, Miami, FL 33131</td>
+<td>1200 Bayshore Dr, Miami, FL 33131</td>
+<td>88 Atlantic Ave, Brooklyn, NY 11201</td>
+<td>410 Coral Way, Coral Gables, FL 33134</td>
+</tr>
+<tr>
+<th scope='row'>State of residence</th>
+<td>Florida (New York until Feb 2026)</td>
+<td>Florida (New York until Feb 2026)</td>
+<td>Florida (New York until Feb 2026)</td>
+<td>Florida; at college in North Carolina</td>
+<td>Florida (New York until Feb 2026)</td>
+<td>New York</td>
+<td>Florida</td>
+</tr>
+<tr>
+<th scope='row'>Driver&#x27;s license or state ID</th>
+<td>FL license •••• 3902, expires 2034</td>
+<td>FL license •••• 6115, expires 2033</td>
+<td></td>
+<td>FL license •••• 2287, requested</td>
+<td>FL ID •••• 7408, expires 2030</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Bank account for refunds and payments</th>
+<td>Joint checking •••• 6610</td>
+<td>Joint checking •••• 6610</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Name on Social Security record</th>
+<td></td>
+<td>Maya E. Alvarez (maiden name, not updated)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Relationship to the account</th>
+<td>Household member</td>
+<td>Household member</td>
+<td>Household member</td>
+<td>Household member</td>
+<td>Household member</td>
+<td>Business partner outside the household</td>
+<td>Trustee or fiduciary</td>
+</tr>
+<tr>
+<th scope='row'>Client of the firm</th>
+<td class="yes">Yes</td>
+<td class="yes">Yes</td>
+<td class="yes">Yes</td>
+<td class="yes">Yes</td>
+<td class="yes">Yes</td>
+<td class="no">No</td>
+<td class="no">No</td>
+</tr>
+<tr>
+<th scope='row'>Primary contact</th>
+<td class="yes">Yes</td>
+<td class="no">No</td>
+<td class="no">No</td>
+<td class="no">No</td>
+<td class="no">No</td>
+<td class="no">No</td>
+<td class="no">No</td>
+</tr>
+<tr>
+<th scope='row'>Billing contact</th>
+<td class="no">No</td>
+<td class="yes">Yes</td>
+<td class="no">No</td>
+<td class="no">No</td>
+<td class="no">No</td>
+<td class="no">No</td>
+<td class="no">No</td>
+</tr>
+</tbody></table></div>
+    </div>
+    <div class="note"><b>Collect from client:</b> legal names, DOB, contact, residency, IDs. Staff marks Role / Client of the firm / Primary &amp; Billing contact.</div>
+  </section>
+
+  <!-- 04 HOUSEHOLD -->
+  <section class="section" id="s4">
+    <div class="section-head">
+      <div>
+        <h2>04 · Household relationships</h2>
+        <p class="sub">After People. Marriage / divorce dates, dependents, months lived with, who claims.</p>
+      </div>
+      <span class="pill">Links</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="table-wrap"><table>
+<thead><tr><th>Person</th><th>Relationship to Sam</th><th>Kind</th><th>Date of marriage</th><th>Date of divorce or separation</th><th>Parent or guardian</th><th>Months lived with them</th><th>Full-time student</th><th>Permanently disabled</th><th>Claimed by</th></tr></thead>
+<tbody>
+<tr><th scope='row'>Maya</th><td>Wife</td><td>Spouse</td><td>2019-05-25</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope='row'>Jennifer Carter (not in the account)</th><td>Former wife</td><td>Former spouse</td><td>2004-08-14</td><td>2018-09-10</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope='row'>Leo</th><td>Son</td><td>Dependent</td><td></td><td></td><td>Sam and Maya</td><td>12.0</td><td>No</td><td>No</td><td>Sam and Maya, jointly</td></tr>
+<tr><th scope='row'>Ava</th><td>Daughter, from Sam&#x27;s first marriage</td><td>Dependent</td><td></td><td></td><td>Sam</td><td>8.0</td><td>Yes</td><td>No</td><td>Sam and Maya, jointly</td></tr>
+<tr><th scope='row'>Rosa</th><td>Mother-in-law (Maya&#x27;s mother)</td><td>Dependent</td><td></td><td></td><td>Maya</td><td>12.0</td><td>No</td><td>Yes</td><td>Sam and Maya, jointly</td></tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 05 SITUATION -->
+  <section class="section" id="s5">
+    <div class="section-head">
+      <div>
+        <h2>05 · Situation questionnaire</h2>
+        <p class="sub">Maps 1:1 to intake JSON on Individual / Company. Yes opens a Details field (and later document requests).</p>
+      </div>
+      <span class="pill">Intake form</span>
+    </div>
+    <div class="card">
+      <h3 class="block-title">Household situation</h3>
+<p class="hint-line">Ask these as yes/no first. If Yes, collect the Details column.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Answer</th><th>Details (Carter example)</th></tr></thead><tbody>
+<tr><th scope='row'>Married, separated or divorced?</th><td><span class="badge yes">Yes</span></td><td>Married to Maya since 2019. Sam divorced Jennifer in 2018.</td></tr>
+<tr><th scope='row'>Children or other dependents?</th><td><span class="badge yes">Yes</span></td><td>Leo (6), Ava (20, in college), Rosa (75, Maya&#x27;s mother)</td></tr>
+<tr><th scope='row'>A nanny or other household employee?</th><td><span class="badge yes">Yes</span></td><td>Nanny for Leo, about $38,000 a year</td></tr>
+<tr><th scope='row'>Moved to another state in the last year?</th><td><span class="badge yes">Yes</span></td><td>New York to Florida, February 2026</td></tr>
+<tr><th scope='row'>Own your home?</th><td><span class="badge yes">Yes</span></td><td>Miami, bought March 2026</td></tr>
+<tr><th scope='row'>Sold a home or property in the last 3 years?</th><td><span class="badge yes">Yes</span></td><td>Brooklyn condo, sold February 2026</td></tr>
+<tr><th scope='row'>Own rental property, a vacation home or land?</th><td><span class="badge yes">Yes</span></td><td>Orlando duplex (through Carter Holdings), Asheville vacation home rented part of the year, Lisbon apartment, Vermont land</td></tr>
+<tr><th scope='row'>Own or work in a business?</th><td><span class="badge yes">Yes</span></td><td>Carter Design Studio, Carter Holdings, Maya Carter Consulting; also the Carter Family Foundation</td></tr>
+<tr><th scope='row'>Receive K-1s from partnerships, S corps, trusts or estates?</th><td><span class="badge yes">Yes</span></td><td>From Carter Design and Carter Holdings. Carter Holdings gets one from Bayview Bistro. Maya gets one from the Alvarez Family Trust.</td></tr>
+<tr><th scope='row'>Freelance or gig work, or sell through payment apps?</th><td><span class="badge yes">Yes</span></td><td>Maya sells prints online (1099-K)</td></tr>
+<tr><th scope='row'>Brokerage or investment accounts?</th><td><span class="badge yes">Yes</span></td><td>Joint brokerage account</td></tr>
+<tr><th scope='row'>Crypto or other digital assets?</th><td><span class="badge yes">Yes</span></td><td>Sam: exchange account and hardware wallet</td></tr>
+<tr><th scope='row'>Retirement accounts?</th><td><span class="badge yes">Yes</span></td><td>Sam: 401(k) and rollover IRA. Maya: SEP IRA and Roth IRA.</td></tr>
+<tr><th scope='row'>Receive Social Security or a pension?</th><td><span class="badge yes">Yes</span></td><td>Rosa receives Social Security</td></tr>
+<tr><th scope='row'>An HSA or FSA?</th><td><span class="badge yes">Yes</span></td><td>Family HSA through Carter Design&#x27;s health plan</td></tr>
+<tr><th scope='row'>Marketplace health insurance?</th><td><span class="badge no">No</span></td><td></td></tr>
+<tr><th scope='row'>Paying tuition or student loans?</th><td><span class="badge yes">Yes</span></td><td>Ava&#x27;s tuition; Maya&#x27;s student loans</td></tr>
+<tr><th scope='row'>Bank accounts or assets outside the US?</th><td><span class="badge yes">Yes</span></td><td>Sam: bank account and apartment in Portugal</td></tr>
+<tr><th scope='row'>Income earned abroad, or living outside the US?</th><td><span class="badge yes">Yes</span></td><td>Rent from the Lisbon apartment</td></tr>
+<tr><th scope='row'>Charitable giving beyond small cash gifts?</th><td><span class="badge yes">Yes</span></td><td>Gave appreciated stock to the family foundation</td></tr>
+<tr><th scope='row'>A trust, or a beneficiary of one?</th><td><span class="badge yes">Yes</span></td><td>Maya is a beneficiary of the Alvarez Family Trust</td></tr>
+<tr><th scope='row'>Open IRS or state letters, back taxes or a payment plan?</th><td><span class="badge yes">Yes</span></td><td>IRS CP2000 for 2024 (unreported 1099-K); New York notice on the 2024 return</td></tr>
+<tr><th scope='row'>Big changes expected this year?</th><td><span class="badge yes">Yes</span></td><td>Plan to sell 20% of Carter Design in 2027; may buy a second rental</td></tr>
+</tbody></table></div>
+<h3 class="block-title" style="margin-top:22px">Each company situation</h3>
+<p class="hint-line">Same questions, answered per entity. Create Companies first, then fill this.</p>
+<div class="table-wrap"><table class="co-sit"><thead><tr><th>Question</th>
+<th>Carter Design Studio</th>
+<th>Carter Holdings</th>
+<th>Maya Carter Consulting</th>
+<th>Carter Family Foundation</th>
+</tr></thead><tbody>
+<tr>
+<th scope='row'>Employees?</th>
+<td>Yes: 12, in NY, FL and CA</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Pays contractors?</th>
+<td>Yes: 8 freelancers</td>
+<td>Yes: property manager, repairs</td>
+<td>Yes: a virtual assistant</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Sells in more than one state, or collects sales tax?</th>
+<td>Yes: NY, FL and CA</td>
+<td>Yes: property in NC</td>
+<td>Yes: collects FL sales tax on prints</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Owns vehicles, equipment or real estate?</th>
+<td>Yes: SUV, computers</td>
+<td>Yes: Orlando duplex</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Holds inventory?</th>
+<td>No</td>
+<td>No</td>
+<td>Yes: small print stock</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Business loans or lines of credit?</th>
+<td>Yes: line of credit</td>
+<td>Yes: duplex mortgage</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Pays owners&#x27; health insurance?</th>
+<td>Yes: Sam&#x27;s family plan</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>A retirement plan?</th>
+<td>Yes: 401(k)</td>
+<td>No</td>
+<td>Yes: SEP IRA</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Partners or other owners outside the household?</th>
+<td>Yes: Daniel Kim, 40%; not a client of the firm</td>
+<td>No: only Sam and Maya</td>
+<td>No</td>
+<td>No: no owners (nonprofit)</td>
+</tr>
+<tr>
+<th scope='row'>Ownership changed in the last 3 years?</th>
+<td>Yes: Daniel from 30% to 40% in 2024</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Foreign owners, customers, accounts or operations?</th>
+<td>Yes: a UK client paying in pounds</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>A pass-through entity tax election?</th>
+<td>Yes: New York, 2025</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Research and development work?</th>
+<td>Yes: building an in-house design tool</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<th scope='row'>Run from home (sole props)?</th>
+<td>No</td>
+<td>No</td>
+<td>Yes: 180 sq ft office</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 06 COMPANIES -->
+  <section class="section" id="s6">
+    <div class="section-head">
+      <div>
+        <h2>06 · Companies &amp; entities</h2>
+        <p class="sub">Client companies + related non-client entities needed for ownership / K-1s / trust.</p>
+      </div>
+      <span class="pill">Companies</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="table-wrap"><table class="people"><thead><tr><th>Field</th>
+<th>Carter Design Studio LLC</th>
+<th>Carter Holdings LLC</th>
+<th>Maya Carter Consulting LLC</th>
+<th>Bayview Bistro LLC</th>
+<th>Rosa Alvarez Family Trust</th>
+<th>Carter Family Foundation Inc.</th>
+</tr></thead><tbody>
+<tr>
+<th scope='row'>Role in the account</th>
+<td>Client company</td>
+<td>Client company</td>
+<td>Client company</td>
+<td class="warn-cell">Not a client: Carter Holdings owns 30%</td>
+<td class="warn-cell">Not a client: Maya is a beneficiary</td>
+<td>Client nonprofit</td>
+</tr>
+<tr>
+<th scope='row'>Legal name</th>
+<td>Carter Design Studio LLC</td>
+<td>Carter Holdings LLC</td>
+<td>Maya Carter Consulting LLC</td>
+<td>Bayview Bistro LLC</td>
+<td>Rosa Alvarez Family Trust</td>
+<td>Carter Family Foundation Inc.</td>
+</tr>
+<tr>
+<th scope='row'>DBA (trade name)</th>
+<td>Carter Studio</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>EIN</th>
+<td>••-•••4410</td>
+<td>••-•••8823</td>
+<td>••-•••1905</td>
+<td>••-•••6631</td>
+<td>••-•••3378</td>
+<td>••-•••9054</td>
+</tr>
+<tr>
+<th scope='row'>Entity type</th>
+<td>Multi-member LLC</td>
+<td>Multi-member LLC</td>
+<td>Single-member LLC</td>
+<td>Multi-member LLC</td>
+<td>Trust</td>
+<td>Nonprofit</td>
+</tr>
+<tr>
+<th scope='row'>Tax classification</th>
+<td>S corporation (1120-S)</td>
+<td>Partnership (1065)</td>
+<td>Disregarded (Schedule C)</td>
+<td>Partnership (1065)</td>
+<td>Trust or estate (1041)</td>
+<td>Tax-exempt (990)</td>
+</tr>
+<tr>
+<th scope='row'>S election effective date</th>
+<td>2021-01-01</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Date of formation</th>
+<td>2015-03-02</td>
+<td>2018-11-20</td>
+<td>2022-07-11</td>
+<td>2017-04-03</td>
+<td></td>
+<td>2023-12-01</td>
+</tr>
+<tr>
+<th scope='row'>State of formation</th>
+<td>New York</td>
+<td>Florida</td>
+<td>Florida</td>
+<td>Florida</td>
+<td>Florida</td>
+<td>Florida</td>
+</tr>
+<tr>
+<th scope='row'>States registered to do business</th>
+<td>New York, Florida, California</td>
+<td>Florida, North Carolina</td>
+<td>Florida</td>
+<td>Florida</td>
+<td></td>
+<td>Florida</td>
+</tr>
+<tr>
+<th scope='row'>State entity ID</th>
+<td>NY 4721193 (fictional)</td>
+<td>FL L18000271134 (fictional)</td>
+<td>FL L22000310557 (fictional)</td>
+<td>FL L17000082291 (fictional)</td>
+<td></td>
+<td>FL N23000014420 (fictional)</td>
+</tr>
+<tr>
+<th scope='row'>Annual report due date</th>
+<td>NY biennial, Mar 2027; FL May 1, 2027; CA Mar 2027</td>
+<td>FL May 1, 2027; NC Apr 15, 2027</td>
+<td>FL May 1, 2027</td>
+<td>FL May 1, 2027</td>
+<td></td>
+<td>FL May 1, 2027</td>
+</tr>
+<tr>
+<th scope='row'>Business description</th>
+<td>Brand and product design studio</td>
+<td>Holds the family&#x27;s rental duplex and the Bayview Bistro stake</td>
+<td>Marketing consulting and online print sales</td>
+<td>Waterfront restaurant; the Carters are passive investors</td>
+<td>Holds Rosa&#x27;s savings for the family</td>
+<td>Private foundation funding design education</td>
+</tr>
+<tr>
+<th scope='row'>Industry code (NAICS)</th>
+<td>541430</td>
+<td>531110</td>
+<td>541613</td>
+<td>722511</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Accounting method</th>
+<td>Accrual</td>
+<td>Cash</td>
+<td>Cash</td>
+<td>Accrual</td>
+<td>Cash</td>
+<td>Cash</td>
+</tr>
+<tr>
+<th scope='row'>Fiscal year end</th>
+<td>Dec 31</td>
+<td>Dec 31</td>
+<td>Dec 31</td>
+<td>Dec 31</td>
+<td>Dec 31</td>
+<td>Jun 30</td>
+</tr>
+<tr>
+<th scope='row'>Business address</th>
+<td>500 Brickell Ave, Suite 1200, Miami, FL 33131</td>
+<td>1200 Bayshore Dr, Miami, FL 33131</td>
+<td>1200 Bayshore Dr, Miami, FL 33131</td>
+<td>2 Harbor Way, Miami Beach, FL 33139</td>
+<td></td>
+<td>1200 Bayshore Dr, Miami, FL 33131</td>
+</tr>
+<tr>
+<th scope='row'>Mailing address</th>
+<td></td>
+<td>PO Box 1180, Miami, FL 33101</td>
+<td></td>
+<td></td>
+<td>410 Coral Way, Coral Gables, FL 33134</td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Phone and website</th>
+<td>(305) 555-0190, carterstudio.example</td>
+<td></td>
+<td>mayacarter.example</td>
+<td>bayviewbistro.example</td>
+<td></td>
+<td>carterfoundation.example</td>
+</tr>
+<tr>
+<th scope='row'>Has employees</th>
+<td>Yes (12)</td>
+<td class="no">No</td>
+<td class="no">No</td>
+<td>Yes (40)</td>
+<td class="no">No</td>
+<td class="no">No</td>
+</tr>
+<tr>
+<th scope='row'>Payroll provider</th>
+<td>Online payroll service</td>
+<td></td>
+<td></td>
+<td>The restaurant&#x27;s own payroll</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Bookkeeping software</th>
+<td>Cloud accounting software</td>
+<td>Spreadsheet</td>
+<td>Cloud accounting software</td>
+<td>Run by the restaurant</td>
+<td>Trustee&#x27;s accountant</td>
+<td>Cloud accounting software</td>
+</tr>
+<tr>
+<th scope='row'>Bookkeeper</th>
+<td>Outside bookkeeper, part time</td>
+<td>Maya</td>
+<td>Maya</td>
+<td>Restaurant&#x27;s controller</td>
+<td>Trustee</td>
+<td>Outside bookkeeper</td>
+</tr>
+<tr>
+<th scope='row'>State tax account numbers</th>
+<td>NY withholding and unemployment; FL reemployment tax; CA withholding (masked)</td>
+<td></td>
+<td>FL sales tax (masked)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Parent company</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Responsible party</th>
+<td>Sam</td>
+<td>Sam</td>
+<td>Maya</td>
+<td>Outside managing partner</td>
+<td>Carlos Alvarez</td>
+<td>Sam</td>
+</tr>
+<tr>
+<th scope='row'>501(c) type</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>501(c)(3) private foundation</td>
+</tr>
+<tr>
+<th scope='row'>Exemption date</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2024-03-15</td>
+</tr>
+<tr>
+<th scope='row'>Form 990 type</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>990-PF</td>
+</tr>
+<tr>
+<th scope='row'>Trust type</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Complex</td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Date created or date of death</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2020-10-15</td>
+<td></td>
+</tr>
+<tr>
+<th scope='row'>Fiduciary</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Carlos Alvarez</td>
+<td></td>
+</tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 07 LINKS -->
+  <section class="section" id="s7">
+    <div class="section-head">
+      <div>
+        <h2>07 · Links &amp; ownership</h2>
+        <p class="sub">Person ↔ Company roles, then ownership % by tax year.</p>
+      </div>
+      <span class="pill">N:M</span>
+    </div>
+    <div class="card">
+      <h3 class="block-title">Company links (person ↔ company)</h3>
+<p class="hint-line">Fill after People + Companies exist. Role should be partner or employee (model gap: director / beneficiary).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Person</th><th>Company</th><th>Role</th><th>Title</th><th>Officer</th></tr></thead>
+<tbody>
+<tr><th scope='row'>Sam</th><td>Carter Design Studio LLC</td><td>Partner (owner)</td><td>Managing member and CEO</td><td>Yes</td></tr>
+<tr><th scope='row'>Daniel Kim</th><td>Carter Design Studio LLC</td><td>Partner (owner)</td><td>Creative director</td><td>Yes</td></tr>
+<tr><th scope='row'>Maya</th><td>Carter Design Studio LLC</td><td>Employee</td><td>Marketing lead, part time</td><td>No</td></tr>
+<tr><th scope='row'>Sam</th><td>Carter Holdings LLC</td><td>Partner (owner)</td><td>Managing member</td><td>No</td></tr>
+<tr><th scope='row'>Maya</th><td>Carter Holdings LLC</td><td>Partner (owner)</td><td>Member</td><td>No</td></tr>
+<tr><th scope='row'>Maya</th><td>Maya Carter Consulting LLC</td><td>Partner (owner)</td><td>Owner</td><td>No</td></tr>
+<tr><th scope='row'>Sam</th><td>Carter Family Foundation Inc.</td><td>Director (no such role in the model yet)</td><td>President</td><td>Yes</td></tr>
+<tr><th scope='row'>Maya</th><td>Carter Family Foundation Inc.</td><td>Director (no such role in the model yet)</td><td>Secretary</td><td>Yes</td></tr>
+<tr><th scope='row'>Maya</th><td>Rosa Alvarez Family Trust</td><td>Beneficiary (no such role in the model yet)</td><td></td><td>No</td></tr>
+</tbody></table></div>
+<h3 class="block-title" style="margin-top:22px">Ownership by tax year</h3>
+<p class="hint-line">Track % at start/end of year — needed when ownership changes mid-year (Daniel 30%→40% in 2024).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Owner</th><th>Company</th><th>Tax year</th><th>Ownership % at start</th><th>Ownership % at end</th><th>Profit share %</th><th>Loss share %</th><th>Capital share %</th></tr></thead>
+<tbody>
+<tr><th scope='row'>Sam</th><td>Carter Design Studio LLC</td><td>2024.0</td><td>0.7000000000000001</td><td>0.6000000000000001</td><td></td><td></td><td></td></tr>
+<tr><th scope='row'>Daniel Kim</th><td>Carter Design Studio LLC</td><td>2024.0</td><td>0.30000000000000004</td><td>0.4</td><td></td><td></td><td></td></tr>
+<tr><th scope='row'>Sam</th><td>Carter Design Studio LLC</td><td>2025.0</td><td>0.6000000000000001</td><td>0.6000000000000001</td><td></td><td></td><td></td></tr>
+<tr><th scope='row'>Daniel Kim</th><td>Carter Design Studio LLC</td><td>2025.0</td><td>0.4</td><td>0.4</td><td></td><td></td><td></td></tr>
+<tr><th scope='row'>Sam</th><td>Carter Holdings LLC</td><td>2025.0</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+<tr><th scope='row'>Maya</th><td>Carter Holdings LLC</td><td>2025.0</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+<tr><th scope='row'>Carter Holdings LLC</th><td>Bayview Bistro LLC</td><td>2025.0</td><td>0.30000000000000004</td><td>0.30000000000000004</td><td>0.30000000000000004</td><td>0.30000000000000004</td><td>0.25</td></tr>
+<tr><th scope='row'>Maya</th><td>Maya Carter Consulting LLC</td><td>2025.0</td><td>1.0</td><td>1.0</td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 08 ASSETS -->
+  <section class="section" id="s8">
+    <div class="section-head">
+      <div>
+        <h2>08 · Assets</h2>
+        <p class="sub">Filled after owners exist. Each row points at an Individual or Company owner + source documents.</p>
+      </div>
+      <span class="pill">18 rows</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="table-wrap"><table>
+<thead><tr><th>Asset</th><th>Owner</th><th>Type</th><th>How title is held</th><th>Country</th><th>Account or policy number</th><th>Date acquired</th><th>Cost basis</th><th>Improvements</th><th>Business or rental use %</th><th>Placed in service</th><th>Current value</th><th>Value as of</th><th>Loan balance</th><th>Highest balance in 2025</th><th>Depreciation taken to date</th><th>Date sold</th><th>Sale price</th><th>Selling costs</th><th>Gain or loss</th><th>Source documents</th></tr></thead>
+<tbody>
+<tr><th scope='row'>Miami home, 1200 Bayshore Dr</th><td>Sam and Maya</td><td>Primary home</td><td>Joint</td><td>US</td><td></td><td>2026-03-20</td><td>1450000.0</td><td></td><td>0.08</td><td></td><td>1500000.0</td><td>2026-11-01</td><td>980000.0</td><td></td><td></td><td></td><td></td><td></td><td>Settlement statement, deed, mortgage statement</td><td></td></tr>
+<tr><th scope='row'>Brooklyn condo</th><td>Sam and Maya</td><td>Primary home</td><td>Joint</td><td>US</td><td></td><td>2016-05-10</td><td>680000.0</td><td>45000.0</td><td>0.0</td><td></td><td></td><td></td><td>0.0</td><td></td><td></td><td>2026-02-27</td><td>1150000.0</td><td>69000.0</td><td>356000.0</td><td>Purchase and sale settlement statements, 1099-S, kitchen invoices</td></tr>
+<tr><th scope='row'>Orlando duplex</th><td>Carter Holdings LLC</td><td>Rental property</td><td>LLC or company</td><td>US</td><td></td><td>2019-02-15</td><td>410000.0</td><td>28000.0</td><td>1.0</td><td>2019-03-01</td><td>560000.0</td><td>2026-11-01</td><td>255000.0</td><td></td><td>78000.0</td><td></td><td></td><td></td><td></td><td>Settlement statement, roof invoice, mortgage statement, property manager reports</td></tr>
+<tr><th scope='row'>Asheville vacation home</th><td>Sam and Maya</td><td>Vacation home</td><td>Joint</td><td>US</td><td></td><td>2021-07-01</td><td>525000.0</td><td>15000.0</td><td>0.6000000000000001</td><td>2021-08-01</td><td>640000.0</td><td>2026-11-01</td><td>310000.0</td><td></td><td>41000.0</td><td></td><td></td><td></td><td></td><td>Settlement statement, rental platform statements, mortgage statement</td></tr>
+<tr><th scope='row'>Lisbon apartment</th><td>Sam</td><td>Rental property</td><td>Individual</td><td>Portugal</td><td></td><td>2022-09-12</td><td>290000.0</td><td></td><td>1.0</td><td>2022-10-01</td><td>330000.0</td><td>2026-10-01</td><td>0.0</td><td></td><td>30000.0</td><td></td><td></td><td></td><td></td><td>Deed (Portuguese), rental agent statements, Portuguese tax filings</td></tr>
+<tr><th scope='row'>Stowe, Vermont lot</th><td>Sam</td><td>Land</td><td>Individual</td><td>US</td><td></td><td>2020-06-30</td><td>120000.0</td><td></td><td>0.0</td><td></td><td>150000.0</td><td>2026-06-01</td><td>0.0</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Deed, property tax bills</td></tr>
+<tr><th scope='row'>Company SUV</th><td>Carter Design Studio LLC</td><td>Vehicle</td><td>LLC or company</td><td>US</td><td></td><td>2024-01-10</td><td>78000.0</td><td></td><td>0.8500000000000001</td><td>2024-01-10</td><td>52000.0</td><td>2026-11-01</td><td>31000.0</td><td></td><td>66300.0</td><td></td><td></td><td></td><td></td><td>Purchase contract, title, loan statement, mileage log</td></tr>
+<tr><th scope='row'>Maya&#x27;s car</th><td>Maya</td><td>Vehicle</td><td>Individual</td><td>US</td><td></td><td>2023-04-02</td><td>42000.0</td><td></td><td>0.4</td><td>2023-04-02</td><td>28000.0</td><td>2026-11-01</td><td>0.0</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Title, mileage log</td></tr>
+<tr><th scope='row'>Studio computers and servers</th><td>Carter Design Studio LLC</td><td>Equipment</td><td>LLC or company</td><td>US</td><td></td><td>2025-03-01</td><td>64000.0</td><td></td><td>1.0</td><td>2025-03-01</td><td>45000.0</td><td>2026-11-01</td><td>0.0</td><td></td><td>64000.0</td><td></td><td></td><td></td><td></td><td>Invoices, depreciation schedule</td></tr>
+<tr><th scope='row'>Portugal bank account</th><td>Sam</td><td>Bank account</td><td>Individual</td><td>Portugal</td><td>•••• 2290</td><td></td><td></td><td></td><td></td><td></td><td>31000.0</td><td>2026-11-30</td><td></td><td>48500.0</td><td></td><td></td><td></td><td></td><td></td><td>Monthly bank statements</td></tr>
+<tr><th scope='row'>Joint brokerage account</th><td>Sam and Maya</td><td>Brokerage account</td><td>Joint</td><td>US</td><td>•••• 5521</td><td></td><td>610000.0</td><td></td><td></td><td></td><td>845000.0</td><td>2026-11-30</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Year-end statements, 1099-B</td></tr>
+<tr><th scope='row'>Sam&#x27;s 401(k)</th><td>Sam</td><td>Retirement account</td><td>Individual</td><td>US</td><td>•••• 0912</td><td></td><td></td><td></td><td></td><td></td><td>412000.0</td><td>2026-11-30</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Quarterly statements</td></tr>
+<tr><th scope='row'>Sam&#x27;s rollover IRA</th><td>Sam</td><td>Retirement account</td><td>Individual</td><td>US</td><td>•••• 4408</td><td></td><td></td><td></td><td></td><td></td><td>238000.0</td><td>2026-11-30</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Year-end statement, Form 5498</td></tr>
+<tr><th scope='row'>Maya&#x27;s SEP IRA</th><td>Maya</td><td>Retirement account</td><td>Individual</td><td>US</td><td>•••• 3317</td><td></td><td></td><td></td><td></td><td></td><td>96000.0</td><td>2026-11-30</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Year-end statement, Form 5498</td></tr>
+<tr><th scope='row'>Maya&#x27;s Roth IRA</th><td>Maya</td><td>Retirement account</td><td>Individual</td><td>US</td><td>•••• 8850</td><td></td><td>52000.0</td><td></td><td></td><td></td><td>71000.0</td><td>2026-11-30</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Year-end statement, Form 5498</td></tr>
+<tr><th scope='row'>Crypto: exchange account and hardware wallet</th><td>Sam</td><td>Crypto</td><td>Individual</td><td>US</td><td>•••• 1044</td><td></td><td>41000.0</td><td></td><td></td><td></td><td>86000.0</td><td>2026-11-30</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Exchange statements, wallet records, 1099-DA</td></tr>
+<tr><th scope='row'>Whole life insurance policy</th><td>Sam</td><td>Life insurance</td><td>Individual</td><td>US</td><td>•••• 7730</td><td>2014-01-01</td><td></td><td></td><td></td><td></td><td>64000.0</td><td>2026-01-01</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Annual policy statement</td></tr>
+<tr><th scope='row'>30% of Bayview Bistro LLC</th><td>Carter Holdings LLC</td><td>Business interest</td><td>LLC or company</td><td>US</td><td></td><td>2021-05-01</td><td>300000.0</td><td></td><td></td><td></td><td>340000.0</td><td>2026-06-01</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Purchase agreement, Bayview operating agreement, K-1s</td></tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 09 LOGINS -->
+  <section class="section" id="s9">
+    <div class="section-head">
+      <div>
+        <h2>09 · Logins vault</h2>
+        <p class="sub">Ask last among data entry. Prefer accountant-user invites and read-only connections over client passwords.</p>
+      </div>
+      <span class="pill">Secure</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="table-wrap"><table>
+<thead><tr><th>Belongs to</th><th>System</th><th>Institution or product</th><th>Account last 4</th><th>Username</th><th>Password</th><th>Who gets the login codes</th><th>Access type</th><th>Last updated</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><th scope='row'>Carter Design Studio LLC</th><td>Bookkeeping software</td><td>Cloud accounting software</td><td></td><td>Firm&#x27;s own accountant login</td><td></td><td></td><td>Accountant user</td><td>2026-12-04</td><td>Firm invited as accountant user</td></tr>
+<tr><th scope='row'>Carter Design Studio LLC</th><td>Bank</td><td>Business checking</td><td>7781.0</td><td>s••••@example.com</td><td>•••••••• (encrypted)</td><td>Sam</td><td>Client&#x27;s own login</td><td>2026-12-04</td><td></td></tr>
+<tr><th scope='row'>Carter Design Studio LLC</th><td>Payroll</td><td>Online payroll service</td><td></td><td>Firm&#x27;s own accountant login</td><td></td><td></td><td>Accountant user</td><td>2026-12-04</td><td></td></tr>
+<tr><th scope='row'>Carter Holdings LLC</th><td>Bank</td><td>Holdings checking</td><td>2203.0</td><td>m••••@example.com</td><td>•••••••• (encrypted)</td><td>Maya</td><td>Client&#x27;s own login</td><td>2026-12-04</td><td></td></tr>
+<tr><th scope='row'>Maya Carter Consulting LLC</th><td>Bookkeeping software</td><td>Cloud accounting software</td><td></td><td>Firm&#x27;s own accountant login</td><td></td><td></td><td>Accountant user</td><td>2026-12-04</td><td></td></tr>
+<tr><th scope='row'>Sam and Maya</th><td>Brokerage</td><td>Joint brokerage account</td><td>5521.0</td><td>s••••</td><td>•••••••• (encrypted)</td><td>Sam</td><td>Read-only connection</td><td>2026-12-04</td><td>View-only access for statements</td></tr>
+<tr><th scope='row'>Sam</th><td>IRS online account</td><td>IRS</td><td></td><td>s••••</td><td>•••••••• (encrypted)</td><td>Sam</td><td>Client&#x27;s own login</td><td>2026-12-04</td><td>Used to check the 2024 CP2000</td></tr>
+<tr><th scope='row'>Sam</th><td>Bank</td><td>Portugal bank account</td><td>2290.0</td><td>s••••</td><td>•••••••• (encrypted)</td><td>Sam</td><td>Client&#x27;s own login</td><td>2026-12-04</td><td>Codes go by text to his Portuguese number</td></tr>
+<tr><th scope='row'>Carter Family Foundation Inc.</th><td>Bank</td><td>Foundation checking</td><td>3366.0</td><td>m••••@example.com</td><td>•••••••• (encrypted)</td><td>Maya</td><td>Client&#x27;s own login</td><td>2026-12-04</td><td></td></tr>
+</tbody></table></div>
+    </div>
+    <div class="note"><b>Security:</b> Passwords shown as encrypted placeholders. Track who gets MFA codes and access type (Accountant user / Client login / Read-only).</div>
+  </section>
+
+  <!-- 10 REQUESTS -->
+  <section class="section" id="s10">
+    <div class="section-head">
+      <div>
+        <h2>10 · Request tracker</h2>
+        <p class="sub">Live checklist from the Numbers Request sheet — this is the operating queue for onboarding the Carters.</p>
+      </div>
+      <span class="pill">Q · D · S · F</span>
+    </div>
+    <div class="req-group"><div class="req-head"><h3>Questions</h3><span>Phase A · Ask first (client interview / portal form)</span></div><div class="req-list">
+<div class="req-item ok">
+              <div class="ref">Q0</div>
+              <div class="what"><strong>Situation questions for the household and each company</strong><small>22 of 23 household answers are yes</small></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q1</div>
+              <div class="what"><strong>Contact details for Sam, Maya, Ava and Rosa</strong></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q2</div>
+              <div class="what"><strong>Marriage date; Sam&#x27;s 2018 divorce date</strong></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q3</div>
+              <div class="what"><strong>Leo, Ava and Rosa: relationship, months lived with them, student, disabled, who claims them</strong><small>Ava lived with them 8 months</small></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q4</div>
+              <div class="what"><strong>Move from New York to Florida and its date</strong><small>February 2026, so both states apply for 2026</small></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q5</div>
+              <div class="what"><strong>Each business: role, title, addresses, states, parent company</strong><small>Includes Daniel Kim and the foundation</small></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q6</div>
+              <div class="what"><strong>Employees, payroll and bookkeeping for each business</strong></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q7</div>
+              <div class="what"><strong>List of everything they own</strong><small>18 assets</small></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q8</div>
+              <div class="what"><strong>Vehicle miles for the SUV and Maya&#x27;s car; Maya&#x27;s home office size</strong></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q9</div>
+              <div class="what"><strong>IP PIN and self-select PIN</strong><small>Sam has an IRS IP PIN</small></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q10</div>
+              <div class="what"><strong>Goals and expected changes</strong><small>Selling 20% of Carter Design in 2027</small></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">Q11</div>
+              <div class="what"><strong>Logins: business and foundation banks, the Portugal bank, the brokerage, Sam&#x27;s IRS account; accountant-user invites for bookkeeping and payroll</strong><small>9 logins; 3 through accountant-user invites</small></div>
+              <div class="st"><span class="badge ok">Answered</span></div>
+            </div>
+</div></div>
+<div class="req-group"><div class="req-head"><h3>Documents</h3><span>Phase B · After answers — request uploads</span></div><div class="req-list">
+<div class="req-item partial">
+              <div class="ref">D1</div>
+              <div class="what"><strong>Driver&#x27;s licenses or IDs: Sam, Maya, Ava, Rosa</strong><small>Ava&#x27;s still missing</small></div>
+              <div class="st"><span class="badge partial">Partly received</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">D2</div>
+              <div class="what"><strong>Social Security cards: Sam, Maya, Leo, Ava, Rosa</strong><small>Maya&#x27;s shows her maiden name</small></div>
+              <div class="st"><span class="badge ok">Received</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">D3</div>
+              <div class="what"><strong>Voided check for joint checking</strong></div>
+              <div class="st"><span class="badge ok">Received</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">D4</div>
+              <div class="what"><strong>Personal returns 2023 to 2025: federal, New York, North Carolina (vacation rental)</strong></div>
+              <div class="st"><span class="badge ok">Received</span></div>
+            </div>
+<div class="req-item wait">
+              <div class="ref">D5</div>
+              <div class="what"><strong>Form 8821: Sam, Maya, Carter Design, Carter Holdings, Maya Carter Consulting</strong></div>
+              <div class="st"><span class="badge wait">Sent for signature</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">D6</div>
+              <div class="what"><strong>IRS and state letters: CP2000 for 2024, New York notice, IP PIN letter</strong></div>
+              <div class="st"><span class="badge ok">Received</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">D7</div>
+              <div class="what"><strong>Formation documents, EIN letters, S election letter, registrations in NY, FL, CA and NC, sales tax registration</strong></div>
+              <div class="st"><span class="badge ok">Received</span></div>
+            </div>
+<div class="req-item partial">
+              <div class="ref">D8</div>
+              <div class="what"><strong>Operating agreements: Carter Design (with the 2024 amendment), Carter Holdings, Bayview Bistro</strong><small>Bayview&#x27;s agreement requested from its managing partner</small></div>
+              <div class="st"><span class="badge partial">Partly received</span></div>
+            </div>
+<div class="req-item partial">
+              <div class="ref">D9</div>
+              <div class="what"><strong>Business filings 2023 to 2025: 1120-S with K-1s, 1065 with K-1s, Bayview K-1s, state, sales tax and PTET returns, depreciation schedules</strong><small>Bayview&#x27;s 2025 K-1 not issued yet</small></div>
+              <div class="st"><span class="badge partial">Partly received</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">D10</div>
+              <div class="what"><strong>Detailed P&amp;L and balance sheet: Carter Design, Carter Holdings, Maya Carter Consulting</strong></div>
+              <div class="st"><span class="badge ok">Received</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">D11</div>
+              <div class="what"><strong>Payroll reports for Carter Design (NY, FL, CA) and the nanny; 1099s issued</strong></div>
+              <div class="st"><span class="badge ok">Received</span></div>
+            </div>
+<div class="req-item partial">
+              <div class="ref">D12</div>
+              <div class="what"><strong>Documents for all 18 assets</strong><small>Lisbon deed needs translation; Vermont deed missing</small></div>
+              <div class="st"><span class="badge partial">Partly received</span></div>
+            </div>
+</div></div>
+<div class="req-group"><div class="req-head"><h3>Special</h3><span>Phase C · Only if situation requires</span></div><div class="req-list">
+<div class="req-item muted">
+              <div class="ref">S1</div>
+              <div class="what"><strong>Death certificate</strong></div>
+              <div class="st"><span class="badge muted">Not needed</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">S2</div>
+              <div class="what"><strong>Foundation: IRS determination letter and prior 990-PFs</strong></div>
+              <div class="st"><span class="badge ok">Received</span></div>
+            </div>
+<div class="req-item wait">
+              <div class="ref">S3</div>
+              <div class="what"><strong>Trust agreement and Maya&#x27;s K-1s from the family trust</strong><small>From Carlos Alvarez, the trustee</small></div>
+              <div class="st"><span class="badge wait">Requested</span></div>
+            </div>
+</div></div>
+<div class="req-group"><div class="req-head"><h3>Firm</h3><span>Phase D · Internal firm work</span></div><div class="req-list">
+<div class="req-item ok">
+              <div class="ref">F1</div>
+              <div class="what"><strong>Secretary of State lookups in NY, FL, CA and NC</strong></div>
+              <div class="st"><span class="badge ok">Done</span></div>
+            </div>
+<div class="req-item ok">
+              <div class="ref">F2</div>
+              <div class="what"><strong>Spouse and dependent links; client since date</strong></div>
+              <div class="st"><span class="badge ok">Done</span></div>
+            </div>
+</div></div>
+  </section>
+
+  <!-- 11 STORY -->
+  <section class="section" id="s11">
+    <div class="section-head">
+      <div>
+        <h2>11 · Example story &amp; model gaps</h2>
+        <p class="sub">From the About tab — why this household stresses the data model.</p>
+      </div>
+      <span class="pill">About</span>
+    </div>
+    <div class="card">
+      <h3>Example client: the Carter household</h3>
+      <p class="lede">Fictional. Every name, number and address is invented. SSNs, EINs and account numbers are masked.</p>
+<div class="story">
+<p>Sam Carter, 47, owns 60% of Carter Design Studio, an S corp with 12 staff in New York, Florida and California. His partner Daniel Kim bought 10% from him in 2024.</p>
+<p>Sam and his wife Maya own Carter Holdings, a partnership that holds an Orlando rental duplex and 30% of a restaurant, Bayview Bistro, with special allocations.</p>
+<p>Maya runs Maya Carter Consulting from home, sells prints online, and works part time at Carter Design. She is a beneficiary of her mother&#x27;s family trust.</p>
+<p>They moved from New York to Miami in February 2026, sold their Brooklyn condo and bought a home. They also own an Asheville vacation home they rent part of the year, a Lisbon apartment, a Portugal bank account and land in Vermont.</p>
+<p>Dependents: Leo (6), with a nanny; Ava (20), Sam&#x27;s daughter from his first marriage, in college; and Rosa (75), Maya&#x27;s mother, who lives with them.</p>
+<p>They run a private foundation, hold crypto, and have an open IRS CP2000 and a New York notice.</p>
+</div><h3 class="block-title">Gaps the example found in the model</h3><ol class="gaps">
+<li>Trust beneficiary: Maya&#x27;s link to the family trust has no role in the model (only partner or employee).</li>
+<li>Directors and trustees: Sam and Maya run the foundation; the model has no director role.</li>
+<li>People who are not clients: Daniel (co-owner) and Carlos (trustee) need a record, but should be marked as not clients.</li>
+<li>Part-year residency: one State of residence field cannot show New York until February and Florida after.</li>
+<li>Name mismatch: Maya&#x27;s Social Security record still shows her maiden name. The model already handles this.</li>
+</ol>
+    </div>
+  </section>
+</main>
+
+<footer>Source: Untitled 2.numbers · Companion to system_dfd_features.html · Fictional client data</footer>
+
+<script>
+const sections = [...document.querySelectorAll('.section')];
+const buttons = [...document.querySelectorAll('#tabs button')];
+const bar = document.getElementById('progressBar');
+let i = 0;
+function show(n) {
+  i = Math.max(0, Math.min(sections.length - 1, n));
+  sections.forEach((s, idx) => s.classList.toggle('active', idx === i));
+  buttons.forEach((b, idx) => b.classList.toggle('active', idx === i));
+  bar.style.width = ((i + 1) / sections.length * 100) + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+buttons.forEach((b, idx) => b.addEventListener('click', () => show(idx)));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') show(i + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') show(i - 1);
+  if (e.key >= '0' && e.key <= '9') {
+    const map = {'0':0,'1':1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9};
+    if (e.key in map) show(map[e.key]);
+  }
+});
+show(0);
+</script>
+</body>
+</html>

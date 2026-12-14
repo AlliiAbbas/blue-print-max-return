@@ -161,7 +161,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 22px 18px 72px; }
   font-family: var(--display); font-size: 14px; margin: 0 0 10px;
   display: flex; align-items: center; gap: 8px; color: #dbe8ff;
 }
-.card h3 .num, .feature-ix h3 .num {
+.card h3 .num, .feature-ix h3 .num, .json-block h3 .num {
   font-family: var(--mono); font-size: 11px; color: var(--accent);
   background: var(--accent-soft); border-radius: 6px; padding: 3px 6px;
 }
@@ -328,6 +328,32 @@ table.ix-matrix {
   transition: width .25s ease;
 }
 
+.json-block {
+  background: #0a0f1c;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.json-block .json-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.json-block .json-head h3 {
+  margin: 0; font-family: var(--display); font-size: 14px;
+  display: flex; align-items: center; gap: 8px; color: #dbe8ff;
+}
+.json-block .json-head .file {
+  font-family: var(--mono); font-size: 11.5px; color: var(--accent);
+}
+.json-block pre {
+  margin: 0; padding: 16px 18px; overflow: auto; max-height: 70vh;
+  font-family: var(--mono); font-size: 12px; line-height: 1.55;
+  color: #c8d6ef; white-space: pre; tab-size: 2;
+}
+
 footer {
   color: #8291ad; text-align: center; padding: 8px 16px 28px; font-size: 12.5px;
 }
@@ -386,7 +412,7 @@ footer {
       <div class="stat"><b>7</b><span>Roles</span></div>
       <div class="stat"><b>6</b><span>Feature blocks</span></div>
       <div class="stat"><b>1:N</b><span>Individuals / Companies per Account</span></div>
-      <div class="stat"><b>N:M</b><span>Company link · partner / employee</span></div>
+      <div class="stat"><b>N:M</b><span>Company link · partner / employee / director / beneficiary</span></div>
     </div>
 
     <div class="overview-map">
@@ -407,7 +433,7 @@ footer {
           </div>
           <div class="branch">
             <strong>Companies</strong>
-            <p>Company under exactly one Account. Linked to Individuals as partner or employee.</p>
+            <p>Company under exactly one Account. Linked to Individuals as partner, employee, director/officer, or beneficiary.</p>
             <div class="kids">
               <span class="tag">Tax classification</span>
               <span class="tag">Company link</span>
@@ -520,7 +546,7 @@ footer {
       <ul class="ix-list">
         <li><span class="to">→ Accounts</span><span class="how">Provides <b>Team ID</b> for Assigned Team. <b>Admin</b> can create an Account; any Role we grant <b>create</b> on Component <b>account</b> can as well. Scope (Own / Self / Full) decides how far a member can see inside it.</span></li>
         <li><span class="to">→ Individuals</span><span class="how">Client members with Own/Self scope must link to one Individual; access is derived from that link. Full-access members need no link.</span></li>
-        <li><span class="to">→ Companies</span><span class="how">Authorizes company CRUD and company-link (partner / employee) edits through the same team/scope gate.</span></li>
+        <li><span class="to">→ Companies</span><span class="how">Authorizes company CRUD and company-link (partner / employee / director / beneficiary) edits through the same team/scope gate.</span></li>
         <li><span class="to">→ Documents</span><span class="how">Identifies <b>uploaded_by</b> (User ID) and gates who can upload, view, or delete files.</span></li>
         <li><span class="to">→ Activity Log</span><span class="how">Supplies <b>actor_user_id</b> for every logged action. Team/member-link changes that affect an Account also emit log events.</span></li>
       </ul>
@@ -620,7 +646,7 @@ footer {
       <button type="button" class="comp-card" data-jump="companies">
         <div class="k">company</div>
         <strong>Company</strong>
-        <p>Company under exactly one Account, linked to Individuals as partner or employee.</p>
+        <p>Company under exactly one Account, linked to Individuals as partner, employee, director/officer, or beneficiary.</p>
         <div class="tags">
           <span class="tag opt">view</span>
           <span class="tag opt">create</span>
@@ -744,7 +770,7 @@ footer {
         <ul>
           <li><b>Who can create:</b> The client can create their Account. <b>Admin</b> can add an Account. Any other <b>Role</b> can add one if we grant it <b>create</b> on Component <b>account</b>.</li>
           <li><b>Containment:</b> Every Individual and every Company belongs to exactly one Account. They are <b>archived, never deleted</b>.</li>
-          <li><b>Company link:</b> Joins one Individual to one Company in the <b>same Account</b>, with role <b>partner</b> or <b>employee</b>. A Company can have many people; an Individual can link to many Companies — one role per link (N:M).</li>
+          <li><b>Company link:</b> Joins one Individual to one Company in the <b>same Account</b>, with role <b>partner</b>, <b>employee</b>, <b>director/officer</b>, or <b>beneficiary</b>. A Company can have many people; an Individual can link to many Companies — one role per link (N:M).</li>
           <li><b>Client member link:</b> A client member links to at most one Individual in the same Account. Members on <b>Own / Self</b> scope must be linked (access is derived from that Individual). Members on <b>Full access</b> need no link.</li>
           <li><b>Documents:</b> Uploads such as P&amp;L are files in Documents — not columns on Account, Individual, or Company.</li>
         </ul>
@@ -755,7 +781,7 @@ footer {
       <ul class="ix-list">
         <li><span class="to">← Users &amp; Teams</span><span class="how">Reads <b>Assigned Team</b>. <b>Admin</b> (or any Role granted Component <b>account</b> create) can add an Account. Own/Self members need an Individual link; Full-access members do not.</span></li>
         <li><span class="to">→ Individuals</span><span class="how">Owns Individuals via <b>Account ID</b> (exactly one parent). Profiles are archived, never hard-deleted.</span></li>
-        <li><span class="to">→ Companies</span><span class="how">Owns Companies via <b>Account ID</b> (exactly one parent). Same archive rule. Hosts company links (partner / employee).</span></li>
+        <li><span class="to">→ Companies</span><span class="how">Owns Companies via <b>Account ID</b> (exactly one parent). Same archive rule. Hosts company links (partner / employee / director / beneficiary).</span></li>
         <li><span class="to">→ Documents</span><span class="how">Every document requires an Account parent. Profile files (tax return, P&amp;L, statements) attach here — not as entity columns.</span></li>
         <li><span class="to">→ Activity Log</span><span class="how">Account create/update, status change, assigned-team change, archive, and link changes each write an activity event.</span></li>
       </ul>
@@ -773,53 +799,173 @@ footer {
       <span class="pill">Feature DFD</span>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3><span class="num">Fields</span> Individual data</h3>
-        <div class="field"><span class="name">account_id</span><span class="type">FK → accounts · required</span></div>
-        <div class="field"><span class="name">full_legal_name</span><span class="type">string</span></div>
-        <div class="field"><span class="name">filing_status</span><span class="type">dropdown · single</span></div>
-        <div class="field"><span class="name">state_of_residence</span><span class="type">string</span></div>
-        <div class="field"><span class="name">dependents_count</span><span class="type">number</span></div>
-        <div class="field"><span class="name">personal_situation</span><span class="type">multi-select</span></div>
-        <div class="field"><span class="name">archived</span><span class="type">boolean · never hard-delete</span></div>
+    <div class="json-block">
+      <div class="json-head">
+        <h3><span class="num">Schema</span> Individual data</h3>
+        <span class="file">individual_data.json</span>
       </div>
-      <div class="card">
-        <h3><span class="num">Dropdown</span> Filing status</h3>
-        <div class="tags">
-          <span class="tag opt">Single</span>
-          <span class="tag opt">Married filing jointly</span>
-          <span class="tag opt">Married filing separately</span>
-          <span class="tag opt">Head of household</span>
-          <span class="tag opt">Qualifying surviving spouse</span>
-        </div>
-      </div>
-      <div class="card" style="grid-column:1/-1">
-        <h3><span class="num">Multi-select</span> Personal situation — tick all that apply</h3>
-        <div class="tags">
-          <span class="tag opt">Owns a home</span>
-          <span class="tag opt">Owns rental real estate</span>
-          <span class="tag opt">Owns other investment real estate</span>
-          <span class="tag opt">Investments: stocks, crypto, brokerage accounts</span>
-          <span class="tag opt">W-2 job outside their own business</span>
-          <span class="tag opt">Other self-employment or 1099 income</span>
-          <span class="tag opt">Retirement accounts</span>
-          <span class="tag opt">Spouse has income</span>
-          <span class="tag opt">Income or property in another state or country</span>
-        </div>
-      </div>
+      <pre id="individual-json">
+{
+  "account_id": "FK \u2192 accounts \u00b7 required",
+  "role_in_account": {
+    "type": "dropdown",
+    "options": [
+      "Primary client",
+      "Spouse",
+      "Dependent",
+      "Not a client: co-owner",
+      "Not a client: trustee or fiduciary",
+      "Other related person"
+    ]
+  },
+  "first_name": "string",
+  "middle_name": "string",
+  "last_name": "string",
+  "suffix": "string",
+  "preferred_name": "string",
+  "full_legal_name": "string \u00b7 derived or stored",
+  "date_of_birth": "date",
+  "date_of_death": "date \u00b7 optional",
+  "ssn_or_itin": "PII vault",
+  "ssn_last_4": "string",
+  "name_on_social_security_record": "string \u00b7 maiden / mismatch",
+  "citizenship_or_residency": {
+    "type": "dropdown",
+    "options": [
+      "US citizen",
+      "Resident alien",
+      "Nonresident alien",
+      "Other"
+    ]
+  },
+  "occupation": "string",
+  "email": "string",
+  "mobile_phone": "string",
+  "preferred_contact_method": {
+    "type": "dropdown",
+    "options": [
+      "Text",
+      "Email",
+      "Phone",
+      "Portal"
+    ]
+  },
+  "mailing_address": "text",
+  "residency_periods": {
+    "type": "array",
+    "fields": {
+      "state": "string",
+      "from": "date",
+      "to": "date \u00b7 null = current"
+    },
+    "note": "Part-year residency \u2014 one state field is not enough"
+  },
+  "drivers_license_or_state_id": "string \u00b7 masked",
+  "bank_account_for_refunds": "string \u00b7 masked last4",
+  "relationship_to_account": {
+    "type": "dropdown",
+    "options": [
+      "Household member",
+      "Business partner outside the household",
+      "Trustee or fiduciary",
+      "Other"
+    ]
+  },
+  "client_of_firm": "boolean \u00b7 false for Daniel / Carlos-style records",
+  "primary_contact": "boolean",
+  "billing_contact": "boolean",
+  "filing_status": {
+    "type": "dropdown",
+    "options": [
+      "Single",
+      "Married filing jointly",
+      "Married filing separately",
+      "Head of household",
+      "Qualifying surviving spouse"
+    ]
+  },
+  "personal_situation": {
+    "type": "multiselect",
+    "options": [
+      "Owns a home",
+      "Owns rental real estate",
+      "Owns other investment real estate",
+      "Investments: stocks, crypto, brokerage accounts",
+      "W-2 job outside their own business",
+      "Other self-employment or 1099 income",
+      "Retirement accounts",
+      "Spouse has income",
+      "Income or property in another state or country"
+    ]
+  },
+  "household": {
+    "spouse_and_former": {
+      "type": "array",
+      "fields": {
+        "person_id_or_name": "FK or external name",
+        "kind": [
+          "Spouse",
+          "Former spouse"
+        ],
+        "date_of_marriage": "date",
+        "date_of_divorce_or_separation": "date"
+      }
+    },
+    "dependents": {
+      "type": "array",
+      "fields": {
+        "person_id": "FK \u2192 individuals",
+        "relationship": "string",
+        "parent_or_guardian": "string",
+        "months_lived_with_them": "number 0-12",
+        "full_time_student": "boolean",
+        "permanently_disabled": "boolean",
+        "claimed_by": "string"
+      }
+    }
+  },
+  "intake_organizer": {
+    "note": "Yes/No + details \u2014 same categories as Numbers Situation \u00b7 Household",
+    "marital_history": "boolean + details",
+    "children_or_dependents": "boolean + details",
+    "household_employees": "boolean + details",
+    "relocated_recently": "boolean + from/to/date",
+    "homeownership": "boolean + properties[]",
+    "property_sales": "boolean + properties_sold[]",
+    "investment_properties": "boolean + details",
+    "business_involvement": "boolean + details",
+    "k1_income": "boolean + details",
+    "freelance_gig_work": "boolean + details",
+    "brokerage_accounts": "boolean + details",
+    "crypto_assets": "boolean + details",
+    "retirement_accounts": "boolean + details",
+    "social_security_pension": "boolean + details",
+    "hsa_fsa": "boolean + details",
+    "marketplace_insurance": "boolean + details",
+    "tuition_student_loans": "boolean + details",
+    "foreign_assets": "boolean + details",
+    "foreign_income": "boolean + details",
+    "charitable_giving": "boolean + details",
+    "trusts": "boolean + details",
+    "tax_issues": "boolean + details",
+    "expected_changes": "boolean + details"
+  },
+  "archived": "boolean \u00b7 never hard-delete"
+}
+</pre>
     </div>
+
     <div class="feature-ix">
       <h3><span class="num">Interact</span> How Individuals talks to other features</h3>
       <ul class="ix-list">
         <li><span class="to">← Accounts</span><span class="how">Belongs to exactly one Account (<b>Account ID</b> required). Archived, never deleted.</span></li>
         <li><span class="to">← Users &amp; Teams</span><span class="how">Client members with Own/Self scope must link to at most one Individual here; Full access needs no link.</span></li>
-        <li><span class="to">→ Companies</span><span class="how">Company link joins this Individual to Companies in the <b>same Account</b> as <b>partner</b> or <b>employee</b> (N:M, one role per link).</span></li>
+        <li><span class="to">→ Companies</span><span class="how">Company link joins this Individual to Companies in the <b>same Account</b> as <b>partner</b>, <b>employee</b>, <b>director/officer</b>, or <b>beneficiary</b> (N:M, one role per link).</span></li>
         <li><span class="to">→ Documents</span><span class="how">Tax-return and other files attach via Documents (<b>related_type = individual</b>) — not as columns on this profile.</span></li>
         <li><span class="to">→ Activity Log</span><span class="how">Add / update / archive Individual emits an activity event on the parent Account.</span></li>
       </ul>
     </div>
-    <div class="note"><b>Cardinality:</b> Account → Individuals = <b>1:N</b>. Soft-archive only. Files are Documents, not Individual fields.</div>
+    <div class="note"><b>Cardinality:</b> Account → Individuals = <b>1:N</b>. Soft-archive only. Include <b>non-client</b> people (co-owners, trustees) with <code>client_of_firm = false</code>. Residency is <b>periods</b> (part-year), not one state. Schema: <b>individual_data.json</b>. Files → Documents.</div>
   </section>
 
   <!-- 04 COMPANIES -->
@@ -827,90 +973,180 @@ footer {
     <div class="section-head">
       <div>
         <h2>04 · Companies</h2>
-        <p class="sub">Company under exactly one Account. Linked to Individuals as partner or employee. Archived, never deleted.</p>
+        <p class="sub">Company under exactly one Account. Linked to Individuals as partner, employee, director/officer, or beneficiary. Archived, never deleted.</p>
       </div>
       <span class="pill">Feature DFD</span>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3><span class="num">Fields</span> Company data</h3>
-        <div class="field"><span class="name">account_id</span><span class="type">FK → accounts · required</span></div>
-        <div class="field"><span class="name">legal_name</span><span class="type">string</span></div>
-        <div class="field"><span class="name">industry</span><span class="type">string</span></div>
-        <div class="field"><span class="name">short_description</span><span class="type">text</span></div>
-        <div class="field"><span class="name">tax_classification</span><span class="type">dropdown</span></div>
-        <div class="field"><span class="name">state</span><span class="type">string</span></div>
-        <div class="field"><span class="name">annual_revenue</span><span class="type">dropdown</span></div>
-        <div class="field"><span class="name">number_of_employees</span><span class="type">number</span></div>
-        <div class="field"><span class="name">business_situation</span><span class="type">multi-select</span></div>
-        <div class="field"><span class="name">archived</span><span class="type">boolean · never hard-delete</span></div>
+    <div class="json-block">
+      <div class="json-head">
+        <h3><span class="num">Schema</span> Company data</h3>
+        <span class="file">company_data.json</span>
       </div>
-      <div class="card">
-        <h3><span class="num">Link</span> Company link</h3>
-        <ul>
-          <li>Joins <b>one Individual</b> to <b>one Company</b> in the same Account</li>
-          <li>Role on the link: <b>partner</b> or <b>employee</b></li>
-          <li>A Company can have many people</li>
-          <li>An Individual can link to many Companies — one role in each</li>
-          <li>Companies ↔ Individuals = <b>N:M</b></li>
-        </ul>
-        <div style="margin-top:14px">
-          <h3 style="margin-bottom:8px"><span class="num">Enum</span> Link role</h3>
-          <div class="tags">
-            <span class="tag role">partner</span>
-            <span class="tag role">employee</span>
-          </div>
-        </div>
-        <div style="margin-top:14px">
-          <h3 style="margin-bottom:8px"><span class="num">Dropdown</span> Tax classification</h3>
-          <div class="tags">
-            <span class="tag opt">S corporation</span>
-            <span class="tag opt">C corporation</span>
-            <span class="tag opt">Partnership</span>
-            <span class="tag opt">Disregarded entity</span>
-            <span class="tag opt">Schedule C (sole proprietor)</span>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <h3><span class="num">Dropdown</span> Annual revenue</h3>
-        <div class="tags">
-          <span class="tag opt">Under $100,000</span>
-          <span class="tag opt">$100,000 to $500,000</span>
-          <span class="tag opt">$500,000 to $1M</span>
-          <span class="tag opt">$1M to $3M</span>
-          <span class="tag opt">$3M to $5M</span>
-          <span class="tag opt">$5M to $10M</span>
-          <span class="tag opt">Over $10M</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3><span class="num">Multi-select</span> Business situation</h3>
-        <div class="tags">
-          <span class="tag opt">Owns real estate</span>
-          <span class="tag opt">Leases its office or space</span>
-          <span class="tag opt">Owns vehicles or equipment</span>
-          <span class="tag opt">Has payroll</span>
-          <span class="tag opt">Pays contractors (1099s)</span>
-          <span class="tag opt">Has inventory</span>
-          <span class="tag opt">Has loans</span>
-          <span class="tag opt">Operates in more than one state</span>
-          <span class="tag opt">Has a retirement plan</span>
-        </div>
-      </div>
+      <pre id="company-json">
+{
+  "account_id": "FK \u2192 accounts \u00b7 required",
+  "role_in_account": {
+    "type": "dropdown",
+    "options": [
+      "Client company",
+      "Client nonprofit",
+      "Not a client: related ownership stake",
+      "Not a client: trust or estate client is beneficiary of",
+      "Other related entity"
+    ]
+  },
+  "legal_name": "string",
+  "dba": "string",
+  "ein": "PII vault \u00b7 masked",
+  "entity_type": {
+    "type": "dropdown",
+    "options": [
+      "Multi-member LLC",
+      "Single-member LLC",
+      "Corporation",
+      "Trust",
+      "Nonprofit",
+      "Other"
+    ]
+  },
+  "tax_classification": {
+    "type": "dropdown",
+    "options": [
+      "S corporation (1120-S)",
+      "C corporation",
+      "Partnership (1065)",
+      "Disregarded (Schedule C)",
+      "Trust or estate (1041)",
+      "Tax-exempt (990)"
+    ]
+  },
+  "s_election_effective_date": "date",
+  "date_of_formation": "date",
+  "state_of_formation": "string",
+  "states_registered_to_do_business": "string[]",
+  "state_entity_id": "string",
+  "annual_report_due_date": "text",
+  "business_description": "text",
+  "industry": "string",
+  "industry_code_naics": "string",
+  "accounting_method": {
+    "type": "dropdown",
+    "options": [
+      "Cash",
+      "Accrual"
+    ]
+  },
+  "fiscal_year_end": "string",
+  "business_address": "text",
+  "mailing_address": "text",
+  "phone_and_website": "string",
+  "has_employees": "boolean + count",
+  "payroll_provider": "string",
+  "bookkeeping_software": "string",
+  "bookkeeper": "string",
+  "state_tax_account_numbers": "text \u00b7 masked",
+  "parent_company": "FK \u2192 companies \u00b7 optional",
+  "responsible_party": "FK \u2192 individuals or external name",
+  "nonprofit": {
+    "type_501c": "string",
+    "exemption_date": "date",
+    "form_990_type": "string"
+  },
+  "trust": {
+    "trust_type": "string",
+    "date_created_or_date_of_death": "date",
+    "fiduciary": "FK \u2192 individuals \u00b7 may be non-client"
+  },
+  "annual_revenue": {
+    "type": "dropdown",
+    "options": [
+      "Under $100,000",
+      "$100,000 to $500,000",
+      "$500,000 to $1M",
+      "$1M to $3M",
+      "$3M to $5M",
+      "$5M to $10M",
+      "Over $10M"
+    ]
+  },
+  "business_situation": {
+    "type": "multiselect",
+    "options": [
+      "Owns real estate",
+      "Leases its office or space",
+      "Owns vehicles or equipment",
+      "Has payroll",
+      "Pays contractors (1099s)",
+      "Has inventory",
+      "Has loans",
+      "Operates in more than one state",
+      "Has a retirement plan"
+    ]
+  },
+  "intake_organizer": {
+    "note": "Yes/No + details \u2014 Numbers Situation \u00b7 Each company",
+    "employees": "boolean + details",
+    "contractors": "boolean + details",
+    "sales_tax": "boolean + details",
+    "assets": "boolean + details",
+    "inventory": "boolean + details",
+    "financing": "boolean + details",
+    "benefits": "boolean + details",
+    "retirement_plan": "boolean + details",
+    "ownership_outside_household": "boolean + details",
+    "ownership_changes": "boolean + details",
+    "foreign_operations": "boolean + details",
+    "tax_elections_ptet": "boolean + details",
+    "rd_work": "boolean + details",
+    "home_based": "boolean + details"
+  },
+  "company_link": {
+    "joins": "one Individual \u2194 one Company \u00b7 same Account",
+    "role": {
+      "type": "dropdown",
+      "options": [
+        "Partner (owner)",
+        "Employee",
+        "Director / officer",
+        "Beneficiary",
+        "Trustee",
+        "Other"
+      ],
+      "note": "Numbers stress-test: director and beneficiary were missing"
+    },
+    "title": "string",
+    "officer": "boolean",
+    "cardinality": "N:M"
+  },
+  "ownership_by_tax_year": {
+    "type": "array",
+    "fields": {
+      "owner": "FK \u2192 individual or company",
+      "tax_year": "number",
+      "ownership_pct_start": "number",
+      "ownership_pct_end": "number",
+      "profit_share_pct": "number \u00b7 special allocations",
+      "loss_share_pct": "number",
+      "capital_share_pct": "number"
+    }
+  },
+  "archived": "boolean \u00b7 never hard-delete"
+}
+</pre>
     </div>
+
     <div class="feature-ix">
       <h3><span class="num">Interact</span> How Companies talks to other features</h3>
       <ul class="ix-list">
         <li><span class="to">← Accounts</span><span class="how">Belongs to exactly one Account (<b>Account ID</b> required). Archived, never deleted.</span></li>
-        <li><span class="to">← Users &amp; Teams</span><span class="how">Authorized team members create/edit Companies and company links (partner / employee).</span></li>
-        <li><span class="to">← Individuals</span><span class="how">Company link joins Individuals on the same Account with role <b>partner</b> or <b>employee</b> (N:M).</span></li>
+        <li><span class="to">← Users &amp; Teams</span><span class="how">Authorized team members create/edit Companies and company links (partner / employee / director / beneficiary).</span></li>
+        <li><span class="to">← Individuals</span><span class="how">Company link joins Individuals on the same Account with role <b>partner</b>, <b>employee</b>, <b>director/officer</b>, or <b>beneficiary</b> (N:M).</span></li>
         <li><span class="to">→ Documents</span><span class="how">Business tax return, P&amp;L, and bank statements attach via Documents (<b>related_type = company</b>) — not as Company columns.</span></li>
         <li><span class="to">→ Activity Log</span><span class="how">Company create/update/archive and company-link changes emit activity events on the parent Account.</span></li>
       </ul>
     </div>
-    <div class="note"><b>Files:</b> P&amp;L and similar uploads are Documents (feature 05), not fields on Company.</div>
+    <div class="note"><b>Files:</b> P&amp;L and returns are Documents, not Company columns. Include <b>related non-client entities</b> (Bayview stake, family trust) when K-1s/ownership need them. Ownership is <b>by tax year</b> with optional special allocations (P/L/C). Schema: <b>company_data.json</b>.</div>
   </section>
 
   <!-- 05 DOCUMENTS -->
@@ -983,7 +1219,7 @@ footer {
           <li>Account created / updated</li>
           <li>Individual added / updated / archived</li>
           <li>Company created / updated / archived</li>
-          <li>Company link added / role changed (partner · employee)</li>
+          <li>Company link added / role changed (partner · employee · director · beneficiary)</li>
           <li>Client member ↔ Individual link changed</li>
           <li>Document uploaded / deleted</li>
           <li>Assigned Team changed</li>
@@ -1009,7 +1245,7 @@ footer {
       <ul class="ix-list">
         <li><span class="to">← Accounts</span><span class="how">Every log row belongs to an Account. Account create/update/status/team changes feed events here.</span></li>
         <li><span class="to">← Individuals</span><span class="how">Receives add/update/archive events for Individual profiles.</span></li>
-        <li><span class="to">← Companies</span><span class="how">Receives company and company-link (partner / employee) events.</span></li>
+        <li><span class="to">← Companies</span><span class="how">Receives company and company-link (partner / employee / director / beneficiary) events.</span></li>
         <li><span class="to">← Documents</span><span class="how">Receives upload/delete events with document reference.</span></li>
         <li><span class="to">← Users &amp; Teams</span><span class="how">Stores <b>actor_user_id</b>. Does not gate other features — it only records what they did.</span></li>
       </ul>
@@ -1124,7 +1360,7 @@ footer {
             <td class="link">Optional client-member link (Own/Self required)</td>
             <td class="link">Exactly one parent Account ID</td>
             <td class="self">—</td>
-            <td class="link">Company link · partner / employee (N:M)</td>
+            <td class="link">Company link · partner / employee / director / beneficiary (N:M)</td>
             <td class="link">Can receive linked files</td>
             <td class="event">add / update / archive events</td>
           </tr>
@@ -1132,7 +1368,7 @@ footer {
             <td>Companies</td>
             <td class="link">Edited by authorized team members</td>
             <td class="link">Exactly one parent Account ID</td>
-            <td class="link">Company link · partner / employee (N:M)</td>
+            <td class="link">Company link · partner / employee / director / beneficiary (N:M)</td>
             <td class="self">—</td>
             <td class="link">Can receive linked files (P&amp;L, …)</td>
             <td class="event">CRUD + company-link events</td>
@@ -1179,7 +1415,7 @@ footer {
       </div>
       <div class="connection">
         <strong>Individuals ↔ Companies</strong>
-        <p>Company link joins one Individual to one Company in the same Account with role partner or employee (N:M; one role per link).</p>
+        <p>Company link joins one Individual to one Company in the same Account with role partner, employee, director/officer, or beneficiary (N:M; one role per link).</p>
       </div>
       <div class="connection">
         <strong>Accounts / Individuals / Companies → Documents</strong>

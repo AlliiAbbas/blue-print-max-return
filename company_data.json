@@ -1,0 +1,107 @@
+{
+  "account_id": "FK → accounts · required",
+  "legal_name": "string",
+  "industry": "string",
+  "short_description": "text",
+  "tax_classification": {
+    "type": "dropdown",
+    "options": [
+      "S corporation",
+      "C corporation",
+      "Partnership",
+      "Disregarded entity",
+      "Schedule C (sole proprietor)"
+    ]
+  },
+  "state": "string",
+  "annual_revenue": {
+    "type": "dropdown",
+    "options": [
+      "Under $100,000",
+      "$100,000 to $500,000",
+      "$500,000 to $1M",
+      "$1M to $3M",
+      "$3M to $5M",
+      "$5M to $10M",
+      "Over $10M"
+    ]
+  },
+  "business_situation": {
+    "type": "multiselect",
+    "options": [
+      "Owns real estate",
+      "Leases its office or space",
+      "Owns vehicles or equipment",
+      "Has payroll",
+      "Pays contractors (1099s)",
+      "Has inventory",
+      "Has loans",
+      "Operates in more than one state",
+      "Has a retirement plan"
+    ]
+  },
+  "employees": {
+    "has_employees": true,
+    "number_of_employees": "number",
+    "details": "12 employees across NY, FL and CA"
+  },
+  "contractors": {
+    "pays_contractors": true,
+    "details": "8 freelancers (Studio), property manager/repairs (Holdings), VA (Maya)"
+  },
+  "sales_tax": {
+    "sells_in_multiple_states": true,
+    "collects_sales_tax": true,
+    "details": "NY, FL, CA; FL tax on prints"
+  },
+  "assets": {
+    "owns_vehicles_equipment_real_estate": true,
+    "details": "SUV, computers (Studio); Orlando duplex (Holdings)"
+  },
+  "inventory": {
+    "holds_inventory": true,
+    "details": "small print stock (Maya)"
+  },
+  "financing": {
+    "business_loans_or_credit_lines": true,
+    "details": "line of credit (Studio); duplex mortgage (Holdings)"
+  },
+  "benefits": {
+    "pays_owners_health_insurance": true,
+    "details": "Sam's family plan (Studio)"
+  },
+  "retirement_plan": {
+    "has_retirement_plan": true,
+    "details": "401(k) (Studio); SEP IRA (Maya)"
+  },
+  "ownership": {
+    "partners_outside_household": true,
+    "details": "Daniel Kim 40% (Studio, not a client); only Sam & Maya (Holdings); no owners (Foundation)"
+  },
+  "ownership_changes": {
+    "changed_in_last_3_years": true,
+    "details": "Daniel from 30% to 40% in 2024"
+  },
+  "foreign_operations": {
+    "has_foreign_owners_customers_accounts": true,
+    "details": "UK client paying in pounds (Studio)"
+  },
+  "tax_elections": {
+    "pass_through_entity_tax": true,
+    "details": "New York, 2025 (Studio)"
+  },
+  "rd_work": {
+    "research_and_development": true,
+    "details": "in-house design tool (Studio)"
+  },
+  "home_based": {
+    "runs_from_home": true,
+    "details": "180 sq ft office (Maya)"
+  },
+  "company_link": {
+    "joins": "one Individual ↔ one Company · same Account",
+    "role": ["partner", "employee"],
+    "cardinality": "N:M"
+  },
+  "archived": "boolean · never hard-delete"
+}
